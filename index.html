@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas guess the song</title>
+<meta name="claude:search" content="A Christmas party guess-the-song game for four teams, with a host control view, a big-screen view for a TV or projector, and a buzzer pad of big team buttons where the first team to buzz in wins. The host plays each song, runs a countdown, reveals the title and artist, and awards points for a correct title or artist; standings and totals update as you go. Edit the song list, rounds, clues, team names and points. Styled in pine green, cranberry red and gold with a spinning record, like a music quiz or name-that-tune game night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d3326;--bg2:#124434;--card:#174f3d;--ink:#fbf7ee;--mut:#b9d3c6;--red:#d7263d;--gold:#f4c34f;--line:#2a6650}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);position:relative;overflow:hidden}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;position:relative}
+h1{font:700 clamp(36px,6vw,56px)/1.05 "Mountains of Christmas",Georgia,serif;margin:0}
+header p{margin:4px 0 0;color:#ffe3e6}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1.4px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,13px 19px}
+h2{font:800 22px/1.2 Outfit,sans-serif;margin:0 0 14px}
+h3{font-size:17px;margin:18px 0 8px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid transparent;background:var(--gold);color:#2a1d00;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.red{background:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input,select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+textarea{width:100%;min-height:200px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:15px/1.5 ui-monospace,monospace}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg2);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.mt{margin-top:24px}
+.note{color:var(--mut);font-size:14px;margin:10px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+[hidden]{display:none!important}
+.hide{display:none}
+/* record */
+.deck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center}
+@media(max-width:520px){.deck{grid-template-columns:minmax(0,1fr)}.deck .rec{margin:0 auto}}
+.rec{width:clamp(130px,20vw,210px);aspect-ratio:1;border-radius:50%;position:relative;
+  background:radial-gradient(circle,var(--red) 0 17%,#f7e8c9 17.5% 18.5%,var(--red) 19% 30%,#111 30.5%),repeating-radial-gradient(circle,#161616 0 2px,#222 2px 4px);
+  box-shadow:0 10px 0 rgba(0,0,0,.25),inset 0 0 0 4px #000}
+.rec::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 15%,rgba(255,255,255,.14) 20%,transparent 26% 65%,rgba(255,255,255,.1) 70%,transparent 76%)}
+.rec::after{content:"";position:absolute;width:5%;height:5%;left:47.5%;top:47.5%;border-radius:50%;background:var(--bg)}
+.rec i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,transparent 30%),conic-gradient(from 0deg,transparent 0 47%,rgba(244,195,79,.9) 47% 53%,transparent 53%);mask:radial-gradient(circle,transparent 0 22%,#000 22.5% 28%,transparent 28.5%);-webkit-mask:radial-gradient(circle,transparent 0 22%,#000 22.5% 28%,transparent 28.5%)}
+.spin .rec{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin .rec{animation:none}.bar i{transition:none}}
+.k{margin:0;color:var(--gold);font-weight:800}
+.clue{margin:4px 0 0;color:var(--mut)}
+.ans{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:2px dashed var(--line)}
+.ans.on{border:2px solid var(--gold)}
+.ans small{display:block;color:var(--mut);font-size:13px}
+.ans b{font:700 clamp(26px,4vw,36px)/1.1 "Mountains of Christmas",Georgia,serif;display:block}
+.timer{font:800 clamp(44px,8vw,72px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.timer.up{color:var(--red)}
+.trow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+/* award */
+.aw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.aw:last-of-type{border-bottom:0}
+.aw .nm{font-weight:800;display:flex;gap:8px;align-items:center}
+.aw .pt{font:800 26px/1 Outfit,sans-serif;text-align:right;min-width:2ch}
+.aw .bt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.aw .bt button{flex:1 1 auto;padding:0 10px}
+.aw .bt button.sm{flex:0 0 44px;padding:0;font-size:22px;background:var(--card);color:var(--ink)}
+.aw .bt button.got{background:var(--gold);color:#2a1d00}
+.aw .bt button.no{background:var(--card);color:var(--ink)}
+.orn{width:16px;height:18px;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;flex:none;position:relative;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),0 0 0 1.5px rgba(255,255,255,.55)}
+.orn::before{content:"";position:absolute;width:6px;height:4px;background:#c9c9c9;left:50%;margin-left:-3px;top:-3px;border-radius:1px}
+/* standings */
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.place{font:700 36px/1 "Mountains of Christmas",serif;text-align:center}
+.p1 .place{color:var(--gold)}
+.name{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{height:12px;border-radius:6px;background:var(--bg);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .5s}
+.pts{font:800 clamp(24px,4vw,34px)/1 Outfit,sans-serif;text-align:right}
+.pts small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px}
+.lead{margin:0 0 12px;color:var(--mut)}
+.lead b{color:var(--gold)}
+/* list */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{color:var(--mut);font-weight:600;white-space:nowrap}
+tr.cur td{background:var(--card)}
+td button{min-height:36px;padding:0 10px;font-size:14px}
+td small{display:block;color:var(--mut);font-size:13px}
+.tot td{font-weight:800;border-bottom:0}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.setup label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+details summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;display:flex;align-items:center}
+.status{font-size:14px;color:#ffe3e6}
+.link{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.link code{background:var(--bg);padding:10px 12px;border-radius:10px;font-size:14px;overflow-wrap:anywhere;flex:1 1 260px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.two label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.copy{background:var(--bg);border-radius:12px;padding:12px 14px;margin:0;white-space:pre-wrap;font:15px/1.5 Outfit,sans-serif}
+/* big screen */
+#screen{min-height:100vh;display:flex;flex-direction:column;font-size:clamp(15px,1.2vw,32px)}
+#screen .sh{background:var(--red);position:relative;overflow:hidden;padding:.6em 2.2vw;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3em 1.5em}
+#screen h1{font-size:2.3em;position:relative}
+#sMsg{position:relative;margin:0;font-size:1.35em;font-weight:600;color:#fff4d6}
+#screen .sg{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.2em;padding:1em 2.2vw}
+#screen .sp{background:var(--bg2);border-radius:1em;padding:1em 1.4em}
+#screen .sp h2{font-size:1.25em;color:var(--mut);font-weight:600;margin:0 0 .4em}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6em;align-items:center}
+.stage .rec{width:min(30vw,15em)}
+#sK{font-size:1.3em}
+#sClue{font-size:1.3em;color:var(--mut);margin:.2em 0 0}
+#sTimer{font-size:5em;margin-top:.2em}
+#sAns{margin-top:.6em}
+#sTitle{font:700 3.4em/1.02 "Mountains of Christmas",Georgia,serif;margin:0}
+#sArtist{font-size:1.7em;font-weight:600;color:var(--gold);margin:.15em 0 0}
+#sWait{font-size:1.5em;color:var(--mut);margin:.6em 0 0}
+#sBoard .row{grid-template-columns:2.4em minmax(0,1fr) auto;gap:.8em;padding:.4em 0}
+#sBoard .place{font-size:2.2em}
+#sBoard .name{font-size:1.35em}
+#sBoard .orn{width:.8em;height:.9em}
+#sBoard .bar{height:.55em;margin-top:.3em}
+#sBoard .pts{font-size:2em}
+#sBoard .pts small{font-size:.32em}
+#screen .lead{font-size:1em}
+.dots{display:flex;flex-wrap:wrap;gap:.4em;margin:0 2.2vw 1.2em;padding:0;list-style:none}
+.dots li{min-width:2.4em;height:2.4em;display:grid;place-items:center;border-radius:99px;background:var(--bg2);font-weight:800;padding:0 .6em}
+.dots li.done{background:var(--card);color:var(--mut)}
+.dots li.on{background:var(--gold);color:#2a1d00}
+.dots li.rd{background:transparent;color:var(--gold);font-weight:600;padding-left:.2em}
+@media(max-width:800px){#screen .sg{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}.stage .rec{margin:0 auto}}
+/* buzzers */
+.buzz{margin-top:16px;border-radius:12px;padding:12px 14px;background:var(--bg);border:2px solid var(--line)}
+.buzz.open{border-color:var(--gold)}
+.buzz.hit{border-color:transparent;color:#1a1a1a}
+.buzz.hit .note{color:#1a1a1a}
+.buzz p{margin:0;font-weight:800;font-size:20px}
+.buzz p.note{font-size:14px;font-weight:400;margin-top:10px}
+.buzz ol{margin:6px 0 0;padding-left:1.4em}
+.buzz ol li.out{text-decoration:line-through;opacity:.7}
+.buzz .acts{margin-top:10px}
+.buzz.hit button.ghost{color:#1a1a1a;border-color:rgba(0,0,0,.35)}
+.kbd{display:inline-block;min-width:1.8em;padding:0 .4em;border-radius:6px;background:var(--card);border:1px solid var(--line);text-align:center;font-weight:800;color:var(--ink)}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:8px}
+.chk{display:flex!important;gap:10px;align-items:center;color:var(--ink)!important;font-size:16px!important;min-height:44px}
+input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--gold);flex:none}
+#sBuzz{margin-top:.6em;padding:.5em .8em;border-radius:.6em;font-size:1.6em;font-weight:800;color:#1a1a1a}
+#sBuzz.wait{background:var(--bg);color:var(--gold);border:.12em dashed var(--gold)}
+#sBuzz small{display:block;font-size:.55em;font-weight:600}
+#pad{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:12px max(12px,2vw);gap:12px}
+#pad .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#padSt{margin:0;font-size:clamp(20px,3vw,36px);font-weight:800;padding:.2em .6em;border-radius:12px}
+#pads{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+#pads button{min-height:130px;height:100%;border-radius:24px;font:800 clamp(26px,5vw,60px)/1.1 Outfit,sans-serif;color:#1a1a1a;box-shadow:inset 0 -10px 0 rgba(0,0,0,.25);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#pads button small{display:block;font-size:.4em;font-weight:600;margin-top:.3em}
+#pads button.won{outline:10px solid #fff;outline-offset:-10px}
+#pads button.out,#pads.shut button{opacity:.4}
+#pads button:active{transform:translateY(4px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){#pads button:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="host">
+<header class="band"><div class="snow"></div><div class="wrap">
+  <div><h1 id="ttl">Christmas guess the song</h1><p id="sub"></p></div>
+  <span class="status" id="status" role="status"></span>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="grid">
+    <section class="panel" aria-labelledby="hn">
+      <h2 id="hn">Now playing</h2>
+      <div class="deck" id="deck">
+        <div class="rec"><i></i></div>
+        <div>
+          <p class="k" id="pos"></p>
+          <p class="clue" id="clue"></p>
+          <div class="trow"><span class="timer" id="timer">0:30</span>
+            <span class="acts" style="margin:0"><button id="tGo">Start timer</button><button class="ghost" id="tStop">Stop</button></span></div>
+        </div>
+      </div>
+      <div class="buzz" id="buzz" aria-live="polite"><p id="bzSt"></p><ol id="bzList"></ol>
+        <div class="acts"><button id="bzOpen">Open buzzers</button><button class="ghost" id="bzNext">Wrong: next team</button><button class="ghost" id="bzClose">Close buzzers</button></div>
+        <p class="note" id="bzKeys"></p></div>
+      <div class="ans" id="ans"><small id="ansK">Answer: only you can see this until you reveal it</small><b id="aT"></b><span id="aA"></span></div>
+      <div class="acts"><button id="reveal" class="red">Reveal on big screen</button></div>
+      <div class="nav"><button class="ghost" id="prev">◀ Previous</button><button class="ghost" id="undo" disabled>Undo</button><button id="next">Next song ▶</button></div>
+    </section>
+
+    <section class="panel" aria-labelledby="ha">
+      <h2 id="ha">Award points for this song</h2>
+      <div id="award"></div>
+      <p class="note" id="rule"></p>
+    </section>
+  </div>
+
+  <div class="grid mt">
+    <section class="panel" aria-labelledby="hs">
+      <h2 id="hs">Standings in this game</h2>
+      <p class="lead" id="lead"></p>
+      <div id="board"></div>
+    </section>
+    <section class="panel" aria-labelledby="hb">
+      <h2 id="hb">Big screen</h2>
+      <p class="note" style="margin-top:0">Open this link on the computer connected to the TV. It shows the song number, timer, clue, who buzzed, the revealed answer and standings, with no controls. Double-click it for full screen; press H to come back here. Play the music from your own phone or speaker.</p>
+      <p class="note" id="syncNote"></p>
+      <div class="link" style="margin-top:12px"><code id="scrUrl">https://claude.ai/artifact/QBTQgx1SQy8sAt2sTzojEP#display</code><button class="ghost" id="cpUrl">Copy link</button><button class="ghost" id="preview">Preview here</button></div>
+      <div class="acts"><button class="ghost" id="padGo">Open the buzzer pad here</button></div>
+      <p class="note">The buzzer pad is a full screen of big team buttons for a tablet or laptop that the teams share. The first tap (or key press) wins and a sound plays.</p>
+      <div class="two"><label>Message on screen (optional)<input id="msg" maxlength="80" placeholder="e.g. Write your answers down, no shouting"></label></div>
+      <p class="note" id="urlMsg" role="status"></p>
+    </section>
+  </div>
+
+  <section class="panel mt" aria-labelledby="hl">
+    <h2 id="hl">Songs and points</h2>
+    <div class="scroll"><table id="list"></table></div>
+  </section>
+
+  <section class="panel mt" aria-labelledby="hx">
+    <h2 id="hx">Totals for the overall scoreboard</h2>
+    <p class="note" style="margin-top:0">When the game is over, enter these as one game on your Christmas party scoreboard.</p>
+    <pre class="copy" id="totals" style="margin-top:12px"></pre>
+    <div class="acts"><button class="ghost" id="cpTot">Copy totals</button></div>
+    <p class="note" id="totMsg" role="status"></p>
+  </section>
+
+  <section class="panel mt">
+    <details id="songBox">
+      <summary>Edit the song list</summary>
+      <p class="note">One song per line: <b>Title | Artist | Round | Clue</b>. Round and clue are optional; the clue shows on the big screen before the reveal. The songs below are a sample set to replace with yours.</p>
+      <textarea id="songs" aria-label="Song list" spellcheck="false"></textarea>
+      <div class="acts"><button id="saveSongs">Save song list</button><button class="ghost" id="shuffle">Shuffle within rounds</button></div>
+      <p class="note" id="songMsg" role="status"></p>
+    </details>
+  </section>
+
+  <section class="panel mt">
+    <details>
+      <summary>Export and import</summary>
+      <p class="note">Export saves the game name, teams, songs and every point. Import loads them back and replaces what's here (Undo can reverse it). Use this to move the game to another computer.</p>
+      <div class="acts"><button id="dl" class="hide">Download game file</button><button class="ghost" id="cp">Copy game data</button>
+        <label for="file" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer;color:var(--ink);font-size:16px">Import from file</label>
+        <input type="file" id="file" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0"></div>
+      <h3><label for="paste">Or paste game data</label></h3>
+      <textarea id="paste" style="min-height:110px" placeholder="Paste exported game data here"></textarea>
+      <div class="acts"><button class="ghost" id="imp">Import pasted data</button></div>
+      <p class="note" id="ioMsg" role="status"></p>
+    </details>
+  </section>
+
+  <section class="panel mt">
+    <details>
+      <summary>Game settings: names, points and timer</summary>
+      <div class="setup" style="margin-top:12px">
+        <label>Game name<input id="gname" maxlength="60"></label>
+        <label>Points for the title<input id="pT" type="number" inputmode="numeric" step="1"></label>
+        <label>Points for the artist<input id="pA" type="number" inputmode="numeric" step="1"></label>
+        <label>Timer (seconds)<input id="tLen" type="number" inputmode="numeric" min="5" max="600" step="5"></label>
+      </div>
+      <h3>Teams</h3>
+      <div class="setup" id="teams"></div>
+      <p class="note">To set a buzzer key, click its box and press the key (or press a USB game-show buzzer that types a key).</p>
+      <h3>Buzzers</h3>
+      <div class="setup"><label class="chk"><input type="checkbox" id="autoOpen">Open buzzers when the timer starts</label><label class="chk"><input type="checkbox" id="snd">Play a sound for the first buzz</label></div>
+      <div class="acts"><button class="ghost" id="addTeam">Add a team</button><button class="ghost" id="rmTeam">Remove last team</button><button class="red" id="reset">Reset all points</button></div>
+      <p class="note" id="resetMsg"></p>
+    </details>
+  </section>
+</div></main>
+</div>
+
+<div id="screen" hidden>
+  <header class="sh"><div class="snow"></div><h1 id="sTtl"></h1><p id="sMsg"></p></header>
+  <div class="sg">
+    <section class="sp stage" id="sStage">
+      <div class="rec"><i></i></div>
+      <div>
+        <p class="k" id="sK"></p>
+        <p id="sClue"></p>
+        <div class="timer" id="sTimer"></div>
+        <div id="sAns"><p id="sTitle"></p><p id="sArtist"></p></div>
+        <div id="sBuzz" hidden></div>
+        <p id="sWait">Name that song and the artist</p>
+      </div>
+    </section>
+    <section class="sp"><h2>Standings</h2><p class="lead" id="sLead"></p><div id="sBoard"></div></section>
+  </div>
+  <ol class="dots" id="sDots" aria-label="Songs"></ol>
+</div>
+
+<div id="pad" hidden>
+  <div class="ph"><p id="padSt"></p><button class="ghost" id="padReset">Reset buzzers</button></div>
+  <div id="pads"></div>
+</div>
+
+<script type="application/json" id="state">{"title":"Christmas guess the song","teams":["Red Team","Blue Team","Green Team","Yellow Team"],"pT":1,"pA":1,"tLen":30,"keys":["1","2","3","4"],"autoOpen":true,"snd":true,"cur":3,"rev":false,"tEnd":null,"msg":"","saved":0,"songs":[
+{"t":"White Christmas","a":"Bing Crosby","r":"Classics","c":"Released 1942","g":[[1,1],[1,0],[0,0],[0,1]]},
+{"t":"Jingle Bell Rock","a":"Bobby Helms","r":"Classics","c":"","g":[[1,0],[1,1],[1,0],[0,0]]},
+{"t":"Rockin' Around the Christmas Tree","a":"Brenda Lee","r":"Classics","c":"She was 13 when she recorded it","g":[[1,0],[0,0],[1,1],[1,0]]},
+{"t":"Let It Snow! Let It Snow! Let It Snow!","a":"Dean Martin","r":"Classics","c":""},
+{"t":"Have Yourself a Merry Little Christmas","a":"Judy Garland","r":"Classics","c":"From a 1944 film"},
+{"t":"All I Want for Christmas Is You","a":"Mariah Carey","r":"Modern hits","c":"Released 1994"},
+{"t":"Last Christmas","a":"Wham!","r":"Modern hits","c":""},
+{"t":"Santa Tell Me","a":"Ariana Grande","r":"Modern hits","c":""},
+{"t":"Underneath the Tree","a":"Kelly Clarkson","r":"Modern hits","c":""},
+{"t":"Mistletoe","a":"Justin Bieber","r":"Modern hits","c":""},
+{"t":"Feliz Navidad","a":"José Feliciano","r":"Party mix","c":"Sung in two languages"},
+{"t":"Happy Xmas (War Is Over)","a":"John Lennon and Yoko Ono","r":"Party mix","c":""},
+{"t":"Wonderful Christmastime","a":"Paul McCartney","r":"Party mix","c":""},
+{"t":"Merry Christmas Everyone","a":"Shakin' Stevens","r":"Party mix","c":""},
+{"t":"Run Rudolph Run","a":"Chuck Berry","r":"Party mix","c":""}]}</script>
+
+<script>
+{
+const TEMPLATE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const COLORS=['#e0283f','#2f8fe8','#2fbf5b','#f7d038','#e9e4d8','#ff8fb1','#b48cff','#ff9f43'];
+const DEF='Christmas guess the song',KEY='xmas-song-game-v1',MK='xmas-song-game-mode';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S=JSON.parse($('state').textContent);
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.saved>(S.saved||0))S=l}catch(e){}
+let hist=[],art=null,pubT=null;
+const N=()=>S.teams.length;
+const blank=()=>S.teams.map(()=>[0,0]);
+const pts=(g,i)=>g[i][0]*S.pT+g[i][1]*S.pA+(g[i][2]||0);
+// a song's points per team, from title/artist ticks plus any extra
+function score(x){if(!x.g)return null;return S.teams.map((_,i)=>pts(x.g,i))}
+function totals(){return S.teams.map((_,i)=>S.songs.reduce((a,x)=>a+(x.g?pts(x.g,i):0),0))}
+const ranks=t=>t.map(v=>1+t.filter(o=>o>v).length);
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+function board(B,L){
+  const t=totals(),r=ranks(t),done=S.songs.filter(x=>x.g).length;
+  if(!done){B.innerHTML='<p class="lead">No points awarded yet.</p>';L.textContent='';return}
+  const max=Math.max(1,...t.map(Math.abs)),order=S.teams.map((_,i)=>i).sort((a,b)=>r[a]-r[b]||a-b);
+  B.innerHTML=order.map(i=>`<div class="row p${r[i]}"><div class="place">${r.filter(x=>x===r[i]).length>1?'=':''}${r[i]}</div>
+    <div><div class="name"><span class="orn" style="background:${COLORS[i%8]}"></span>${esc(S.teams[i])}</div>
+    <div class="bar"><i style="width:${Math.max(0,t[i])/max*100}%;background:${COLORS[i%8]}"></i></div></div>
+    <div class="pts">${t[i]}<small>point${Math.abs(t[i])===1?'':'s'}</small></div></div>`).join('');
+  const lead=order.filter(i=>r[i]===1),rest=t.filter((_,i)=>r[i]!==1),gap=rest.length?t[lead[0]]-Math.max(...rest):null;
+  L.innerHTML=`After <b>${done} of ${S.songs.length}</b> songs: `+(lead.length>1?lead.map(i=>esc(S.teams[i])).join(' and ')+' are tied for 1st.':`${esc(S.teams[lead[0]])} leads${gap!=null?` by ${gap} point${gap===1?'':'s'}`:''}.`);
+}
+function posText(i){const x=S.songs[i],rs=S.songs.filter(y=>y.r===x.r),k=rs.indexOf(x)+1;return`Song ${i+1} of ${S.songs.length}`+(x.r?` · ${x.r}, ${k} of ${rs.length}`:'')}
+
+function host(){
+  const x=S.songs[S.cur];
+  $('pos').textContent=posText(S.cur);$('clue').textContent=x.c?'Clue: '+x.c:'No clue for this song';
+  $('aT').textContent=x.t;$('aA').textContent=x.a;
+  $('ans').classList.toggle('on',!!S.rev);$('ansK').textContent=S.rev?'Revealed on the big screen':'Answer: only you can see this until you reveal it';
+  $('reveal').textContent=S.rev?'Hide answer':'Reveal on big screen';
+  $('prev').disabled=S.cur===0;$('next').disabled=S.cur>=S.songs.length-1;$('undo').disabled=!hist.length;
+  const g=x.g||blank();
+  $('award').innerHTML=S.teams.map((t,i)=>`<div class="aw"><span class="nm"><span class="orn" style="background:${COLORS[i%8]}"></span>${esc(t)}</span><span class="pt">${pts(g,i)}</span>
+    <div class="bt"><button class="${g[i][0]?'got':'no'}" data-k="0" data-i="${i}" aria-pressed="${!!g[i][0]}">Title ${g[i][0]?'✓':'+'+S.pT}</button>
+    <button class="${g[i][1]?'got':'no'}" data-k="1" data-i="${i}" aria-pressed="${!!g[i][1]}">Artist ${g[i][1]?'✓':'+'+S.pA}</button>
+    <button class="sm" data-x="-1" data-i="${i}" aria-label="One point less for ${esc(t)}">−</button><button class="sm" data-x="1" data-i="${i}" aria-label="One extra point for ${esc(t)}">+</button></div></div>`).join('');
+  $('rule').textContent=`Tap Title or Artist when a team gets it right (tap again to take it back). − / + adjust for bonuses or penalties. Points: title ${S.pT}, artist ${S.pA}.`;
+  const t=totals();
+  $('list').innerHTML=`<thead><tr><th>#</th><th>Song</th>${S.teams.map((n,i)=>`<th><span class="orn" style="background:${COLORS[i%8]};display:inline-block;vertical-align:middle" title="${esc(n)}"></span> ${esc(n.split(' ')[0])}</th>`).join('')}<th></th></tr></thead><tbody>`+
+    S.songs.map((x,k)=>{const s=score(x);return`<tr class="${k===S.cur?'cur':''}"><td>${k+1}</td><td>${esc(x.t)}<small>${esc(x.a)}${x.r?' · '+esc(x.r):''}</small></td>${S.teams.map((_,i)=>`<td>${s?s[i]:'–'}</td>`).join('')}<td>${k===S.cur?'<b>Now</b>':`<button class="ghost" data-go="${k}">Go</button>`}</td></tr>`}).join('')+
+    `<tr class="tot"><td></td><td>Total</td>${t.map(v=>`<td>${v}</td>`).join('')}<td></td></tr></tbody>`;
+  $('totals').textContent=`${S.title||DEF}\n`+S.teams.map((n,i)=>`${n}: ${t[i]}`).join('\n');
+  board($('board'),$('lead'));
+  const T=S.title||DEF;$('ttl').textContent=T;document.title=T;
+  $('sub').textContent=`${N()} teams · ${S.songs.length} songs · ${S.songs.filter(x=>x.g).length} scored`;
+  if(document.activeElement!==$('msg'))$('msg').value=S.msg||'';
+  const box=$('teams');if(!box.contains(document.activeElement))box.innerHTML=S.teams.map((n,i)=>`<div class="tk"><label>Team ${i+1}<input id="tn${i}" data-t="${i}" value="${esc(n)}" maxlength="40"></label><label>Buzzer key<input id="tk${i}" data-key="${i}" value="${esc(kname(keyOf(i)))}" readonly></label></div>`).join('');
+  $('autoOpen').checked=S.autoOpen!==false;$('snd').checked=S.snd!==false;
+  for(const [id,v] of [['gname',T],['pT',S.pT],['pA',S.pA],['tLen',S.tLen]])if(document.activeElement!==$(id))$(id).value=v;
+  if(document.activeElement!==$('songs'))$('songs').value=S.songs.map(x=>[x.t,x.a,x.r,x.c].join(' | ').replace(/( \| )+$/,'')).join('\n');
+}
+function screen(){
+  const x=S.songs[S.cur];
+  $('sTtl').textContent=S.title||DEF;$('sMsg').textContent=S.msg||'';
+  $('sK').textContent=posText(S.cur);$('sClue').textContent=!S.rev&&x.c?'Clue: '+x.c:'';
+  $('sAns').hidden=!S.rev;$('sWait').hidden=!!S.rev;$('sTitle').textContent=x.t;$('sArtist').textContent=x.a;
+  board($('sBoard'),$('sLead'));
+  let last=null;
+  $('sDots').innerHTML=S.songs.map((y,k)=>{const h=y.r&&y.r!==last?`<li class="rd">${esc(y.r)}</li>`:'';last=y.r;return h+`<li class="${k===S.cur?'on':y.g?'done':''}">${k+1}</li>`}).join('');
+}
+// timer: tEnd is a clock time, so every screen counts down on its own
+function tick(){
+  const left=S.tEnd?Math.max(0,Math.ceil((S.tEnd-Date.now())/1000)):null;
+  const txt=left==null?mmss(S.tLen):left>0?mmss(left):"Time's up!";
+  for(const id of ['timer','sTimer']){$(id).textContent=txt;$(id).classList.toggle('up',left===0)}
+  const run=left>0;$('deck').classList.toggle('spin',run);$('sStage').classList.toggle('spin',run);
+  $('sTimer').hidden=!!S.rev&&!run;
+}
+function all(){host();screen();tick();drawB()}
+
+// ---- buzzers: kept on this device only (localStorage), shared instantly between its windows
+const BK=KEY+'-buzz';
+let B={open:false,list:[],k:0};
+try{const b=JSON.parse(localStorage.getItem(BK));if(b&&Array.isArray(b.list))B=b}catch(e){}
+const keyOf=i=>(S.keys&&S.keys[i])||String(i+1);
+const kname=k=>k===' '?'Space':k;
+const saveB=()=>{try{localStorage.setItem(BK,JSON.stringify(B))}catch(e){}drawB()};
+const openB=()=>{B={open:true,list:[],k:0};saveB()};
+const clearB=()=>{B={open:false,list:[],k:0};saveB()};
+let ac=null;
+function beep(i){
+  if(S.snd===false)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=[523,659,784,988,440,587,698,880][i%8];
+    g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.6)}catch(e){}
+}
+function buzz(i){
+  if(!B.open||i>=N()||B.list.some(x=>x[0]===i))return;
+  B.list.push([i,Date.now()]);if(B.list.length===B.k+1)beep(i);saveB();
+}
+function drawB(){
+  const L=B.list,a=L[B.k],first=L.length?L[0][1]:0,nm=i=>esc(S.teams[i]||'?');
+  const st=a?(B.k?`${nm(a[0])} is answering (buzzed ${B.k+1}${['st','nd','rd'][B.k]||'th'})`:`${nm(a[0])} buzzed first!`):B.open?(L.length?'Waiting for another team to buzz…':'Buzzers open: waiting for a buzz…'):'Buzzers closed';
+  const bg=a?COLORS[a[0]%8]:'';
+  // host
+  $('buzz').className='buzz'+(a?' hit':B.open?' open':'');$('buzz').style.background=bg;
+  $('bzSt').innerHTML=st;
+  $('bzList').innerHTML=L.map((x,j)=>`<li class="${j<B.k?'out':''}">${nm(x[0])}${j?` · +${((x[1]-first)/1000).toFixed(2)}s`:''}</li>`).join('');
+  $('bzOpen').textContent=B.open||L.length?'Clear and reopen':'Open buzzers';
+  $('bzNext').disabled=!a;$('bzClose').disabled=!B.open;
+  $('bzKeys').innerHTML='Keys on this computer: '+S.teams.map((n,i)=>`${esc(n)} <span class="kbd">${esc(kname(keyOf(i)))}</span>`).join(' · ');
+  // big screen
+  const sb=$('sBuzz');sb.hidden=!(B.open||L.length)||!!S.rev;sb.className=a?'':'wait';sb.style.background=bg;
+  const next=L.slice(B.k+1).map(x=>nm(x[0]));
+  sb.innerHTML=a?st+(next.length?`<small>Then: ${next.join(', ')}</small>`:''):B.open?(L.length?'Buzzers still open!':'Buzzers open!'):'Buzzers closed';
+  // pad
+  $('padSt').innerHTML=st;$('padSt').style.background=bg;$('padSt').style.color=a?'#1a1a1a':'';
+  $('pads').className=B.open?'':'shut';
+  $('pads').innerHTML=S.teams.map((n,i)=>{const j=L.findIndex(x=>x[0]===i);return`<button type="button" data-pad="${i}" style="background:${COLORS[i%8]}" class="${j===B.k&&a?'won':j>=0&&j<B.k?'out':''}">${esc(n)}<small>${j>=0?(j===0?'First':'Buzzed '+(j+1)+(['st','nd','rd'][j]||'th')):'Key '+esc(kname(keyOf(i)))}</small></button>`}).join('');
+}
+$('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-pad]');if(b){e.preventDefault();buzz(+b.dataset.pad)}});
+$('pads').addEventListener('keydown',e=>{const b=e.target.closest('[data-pad]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();buzz(+b.dataset.pad)}});
+$('bzOpen').onclick=openB;
+$('bzClose').onclick=()=>{B.open=false;saveB()};
+$('padReset').onclick=openB;
+$('bzNext').onclick=()=>{if(B.list[B.k]){B.k++;B.open=true;saveB()}};
+addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;
+  const k=e.key.toLowerCase(),i=S.teams.findIndex((_,j)=>keyOf(j).toLowerCase()===k);
+  if(i>=0){if(e.key===' ')e.preventDefault();buzz(i);return}
+  if((k==='h')&&$('host').hidden)location.hash='host';
+});
+$('teams').addEventListener('keydown',e=>{
+  const i=e.target.dataset.key;if(i==null||e.key==='Tab'||e.key==='Shift')return;e.preventDefault();
+  const k=e.key;if(k==='Escape'||k==='Enter')return;
+  const dup=S.teams.findIndex((_,j)=>j!=i&&keyOf(j).toLowerCase()===k.toLowerCase());
+  if(dup>=0){$('resetMsg').textContent=`${S.teams[dup]} already uses that key.`;return}
+  change(()=>{S.keys=S.teams.map((_,j)=>keyOf(j));S.keys[i]=k});$('resetMsg').textContent='';
+});
+$('autoOpen').onchange=e=>change(()=>{S.autoOpen=e.target.checked});
+$('snd').onchange=e=>change(()=>{S.snd=e.target.checked});
+$('padGo').onclick=()=>{location.hash='buzzer'};
+
+function persist(){
+  S.saved=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!art)return;
+  clearTimeout(pubT);$('status').textContent='Saving…';
+  pubT=setTimeout(async()=>{
+    const json=JSON.stringify(S).replace(/</g,'\\u003c');
+    const html=TEMPLATE.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);
+    try{await art.publish(html);$('status').textContent='Saved'}
+    catch(e){$('status').textContent=/conflict/.test(e&&(e.code||e.message))?'Updated elsewhere: reloading':'Saved on this device only'}
+  },1200);
+}
+function change(fn){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();fn();persist();all()}
+const go=k=>{change(()=>{S.cur=k;S.rev=false;S.tEnd=null});clearB()};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go!=null)return go(+b.dataset.go);
+  const i=b.dataset.i;if(i==null)return;
+  change(()=>{const x=S.songs[S.cur];if(!x.g)x.g=blank();const r=x.g[+i];
+    if(b.dataset.k!=null)r[+b.dataset.k]=r[+b.dataset.k]?0:1;else r[2]=(r[2]||0)+ +b.dataset.x});
+});
+$('tGo').onclick=()=>{change(()=>{S.tEnd=Date.now()+S.tLen*1000});if(S.autoOpen!==false)openB()};
+$('tStop').onclick=()=>change(()=>{S.tEnd=null});
+$('reveal').onclick=()=>{change(()=>{S.rev=!S.rev;if(S.rev)S.tEnd=null;const x=S.songs[S.cur];if(S.rev&&!x.g)x.g=blank()});if(S.rev&&B.open){B.open=false;saveB()}};
+$('prev').onclick=()=>{if(S.cur>0)go(S.cur-1)};
+$('next').onclick=()=>{if(S.cur<S.songs.length-1)go(S.cur+1)};
+$('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());persist();all()};
+$('msg').onchange=e=>{const v=e.target.value.trim();change(()=>{S.msg=v})};
+$('gname').onchange=e=>{const v=e.target.value.trim();change(()=>{S.title=v||DEF})};
+for(const id of ['pT','pA'])$(id).onchange=e=>{const v=Math.round(+e.target.value);if(isFinite(v))change(()=>{S[id]=v})};
+$('tLen').onchange=e=>{const v=Math.round(+e.target.value);if(v>=5&&v<=600)change(()=>{S.tLen=v})};
+$('teams').addEventListener('change',e=>{const i=e.target.dataset.t,v=e.target.value.trim();if(i!=null&&v)change(()=>{S.teams[i]=v})});
+$('addTeam').onclick=()=>{if(N()<8)change(()=>{S.keys=S.teams.map((_,j)=>keyOf(j));S.teams.push('Team '+(N()+1));S.keys.push(String(N()));S.songs.forEach(x=>x.g&&x.g.push([0,0]))})};
+$('rmTeam').onclick=()=>{if(N()>2)change(()=>{S.teams.pop();if(S.keys)S.keys.length=N();S.songs.forEach(x=>x.g&&x.g.pop())})};
+let armed=false;
+$('reset').onclick=()=>{
+  if(!armed){armed=true;$('reset').textContent='Tap again to erase all points';$('resetMsg').textContent='Songs and team names are kept. Undo can bring points back.';setTimeout(()=>{armed=false;$('reset').textContent='Reset all points';$('resetMsg').textContent=''},5000);return}
+  armed=false;$('reset').textContent='Reset all points';$('resetMsg').textContent='';
+  change(()=>{S.songs.forEach(x=>{delete x.g});S.cur=0;S.rev=false;S.tEnd=null});clearB();
+};
+// song list: keeps points for songs whose title and artist are unchanged
+$('saveSongs').onclick=()=>{
+  const lines=$('songs').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!lines.length){$('songMsg').textContent='Add at least one song.';return}
+  if(lines.length>200){$('songMsg').textContent='Keep it to 200 songs or fewer.';return}
+  const old=new Map(S.songs.map(x=>[x.t+'|'+x.a,x]));
+  const list=lines.map(l=>{const[t,a='',r='',c='']=l.split('|').map(s=>s.trim());const o=old.get(t+'|'+a);const y={t:t.slice(0,80),a:a.slice(0,80),r:r.slice(0,40),c:c.slice(0,120)};if(o&&o.g)y.g=o.g;return y});
+  const curKey=S.songs[S.cur].t+'|'+S.songs[S.cur].a;
+  change(()=>{S.songs=list;const k=list.findIndex(y=>y.t+'|'+y.a===curKey);S.cur=k>=0?k:0;if(k<0){S.rev=false;S.tEnd=null}});
+  $('songMsg').textContent=`Saved ${list.length} songs.`;
+};
+$('shuffle').onclick=()=>{
+  const cur=S.songs[S.cur],groups=[];
+  for(const x of S.songs){let g=groups.find(g=>g.r===x.r);if(!g)groups.push(g={r:x.r,a:[]});g.a.push(x)}
+  change(()=>{S.songs=groups.flatMap(g=>{const a=g.a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a});S.cur=S.songs.indexOf(cur)});
+  $('songMsg').textContent='Shuffled. Scored songs keep their points.';
+};
+$('cpTot').onclick=async()=>{try{await navigator.clipboard.writeText($('totals').textContent);$('totMsg').textContent='Totals copied.'}catch(e){$('totMsg').textContent='Copy was blocked: select the totals above and copy them.'}};
+$('cpUrl').onclick=async()=>{try{await navigator.clipboard.writeText($('scrUrl').textContent);$('urlMsg').textContent='Link copied.'}catch(e){$('urlMsg').textContent='Copy was blocked: select the link above and copy it.'}};
+$('preview').onclick=()=>{location.hash='display'};
+// #display = big screen, #buzzer = buzzer pad, #host = controls; remembered for this tab so reloads stay on the same view. Press H to come back.
+function mode(){
+  let m=['display','buzzer','host'].find(v=>location.hash==='#'+v);
+  if(!m){try{m=sessionStorage.getItem(MK)}catch(e){}}
+  m=['display','buzzer'].includes(m)?m:'host';
+  try{sessionStorage.setItem(MK,m)}catch(e){}
+  $('host').hidden=m!=='host';$('screen').hidden=m!=='display';$('pad').hidden=m!=='buzzer';
+}
+addEventListener('hashchange',mode);
+$('screen').addEventListener('dblclick',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
+addEventListener('storage',e=>{
+  if(e.key===KEY&&e.newValue){try{const n=JSON.parse(e.newValue);if(n&&n.songs){S=n;all()}}catch(x){}}
+  if(e.key===BK&&e.newValue){try{const b=JSON.parse(e.newValue);if(b&&Array.isArray(b.list)){B=b;drawB()}}catch(x){}}
+});
+// export / import
+const ioMsg=t=>{$('ioMsg').textContent=t};
+const exportText=()=>JSON.stringify({app:'xmas-song-game',version:1,title:S.title||DEF,teams:S.teams,keys:S.teams.map((_,i)=>keyOf(i)),pointsTitle:S.pT,pointsArtist:S.pA,timer:S.tLen,
+  songs:S.songs.map(x=>({title:x.t,artist:x.a,round:x.r||'',clue:x.c||'',points:x.g||null}))},null,2);
+function parseImport(txt){
+  let d;try{d=JSON.parse(txt)}catch(e){throw new Error('That is not valid game data (could not read JSON).')}
+  const teams=d&&d.teams,songs=d&&d.songs;
+  if(!Array.isArray(teams)||teams.length<2||teams.length>8||!teams.every(t=>typeof t==='string'&&t.trim()))throw new Error('The data needs 2 to 8 team names.');
+  if(!Array.isArray(songs)||!songs.length||songs.length>200)throw new Error('The data needs between 1 and 200 songs.');
+  const num=(v,f)=>isFinite(+v)&&v!==null&&v!==''?Math.round(+v):f;
+  return{title:String(d.title||DEF).slice(0,60),teams:teams.map(t=>t.trim().slice(0,40)),keys:teams.map((_,i)=>String((d.keys&&d.keys[i])||i+1).slice(0,12)),
+    pT:num(d.pointsTitle,1),pA:num(d.pointsArtist,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoOpen:S.autoOpen,snd:S.snd,cur:0,rev:false,tEnd:null,msg:'',
+    songs:songs.map((x,k)=>{const y={t:String(x.title??x.t??'Song '+(k+1)).slice(0,80),a:String(x.artist??x.a??'').slice(0,80),r:String(x.round??x.r??'').slice(0,40),c:String(x.clue??x.c??'').slice(0,120)};
+      const g=x.points??x.g;if(Array.isArray(g)&&g.length===teams.length&&g.every(r=>Array.isArray(r)&&r.every(v=>isFinite(+v))))y.g=g.map(r=>[+r[0]?1:0,+r[1]?1:0,Math.round(+r[2]||0)]);return y})};
+}
+function doImport(txt){try{const n=parseImport(txt);change(()=>{S=n});clearB();ioMsg(`Imported "${S.title}": ${N()} teams, ${S.songs.length} songs.`);$('paste').value=''}catch(e){ioMsg(e.message)}}
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(exportText());ioMsg('Game data copied. Paste it into a note or message to keep it.')}catch(e){$('paste').value=exportText();$('paste').select();ioMsg('Copy was blocked, so the data is in the box below: select it and copy.')}};
+$('imp').onclick=()=>{const t=$('paste').value.trim();if(t)doImport(t);else ioMsg('Paste game data into the box first.')};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{doImport(await f.text())}catch(err){ioMsg('Could not read that file.')}e.target.value=''};
+const fname=()=>(S.title||DEF).replace(/[^\w -]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.json';
+// claude.ai artifact: sync to every device by republishing; anywhere else (GitHub Pages, a file): this browser only
+const onClaude=!!window.claude;
+if(!onClaude){
+  $('scrUrl').textContent=location.href.split('#')[0]+'#display';
+  $('syncNote').textContent='Hosted as a plain page, changes reach other windows of this same browser instantly, but not other computers. Drag a second window onto the TV, or move the game with Export and import.';
+  $('dl').classList.remove('hide');
+  $('dl').onclick=()=>{const u=URL.createObjectURL(new Blob([exportText()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);ioMsg('Game file downloaded.')};
+}else $('syncNote').textContent='Game changes reach the big screen on any device a few seconds after you make them. Buzzes stay on the device where they happen: put the buzzer pad on the same computer as this page, or read the result on the pad.';
+const tickT=setInterval(tick,250);
+
+S.cur=Math.min(Math.max(0,S.cur|0),S.songs.length-1);
+mode();all();
+window.claude?.use?.('artifact').then(a=>{art=a}).catch(()=>{});
+}
+</script>
+</body>
+</html>
