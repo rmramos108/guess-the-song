@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Christmas guess the song</title>
-<meta name="claude:search" content="A Christmas party guess-the-song game for four teams, with a host control view, a big-screen view for a TV or projector, and a buzzer pad of big team buttons where the first team to buzz in wins. The host plays each song, runs a countdown, reveals the title and artist, and awards points for a correct title or artist; standings and totals update as you go. Edit the song list, rounds, clues, team names and points. Styled in pine green, cranberry red and gold with a spinning record, like a music quiz or name-that-tune game night.">
+<title>Christmas emoji song quiz</title>
+<meta name="claude:search" content="A Christmas party emoji quiz for four teams: each Christmas song is shown as a row of emojis and teams race to name it. It has a host control view, a big-screen view for a TV or projector, and a buzzer pad of big team buttons where the first team to buzz in wins. The host runs a countdown, reveals the title and awards points. Styled in pine green, cranberry red and gold, like a pictogram or rebus puzzle game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -39,16 +39,11 @@ textarea{width:100%;min-height:200px;border-radius:10px;border:2px solid var(--l
 .hide{display:none}
 /* record */
 .deck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center}
-@media(max-width:520px){.deck{grid-template-columns:minmax(0,1fr)}.deck .rec{margin:0 auto}}
-.rec{width:clamp(130px,20vw,210px);aspect-ratio:1;border-radius:50%;position:relative;
-  background:radial-gradient(circle,var(--red) 0 17%,#f7e8c9 17.5% 18.5%,var(--red) 19% 30%,#111 30.5%),repeating-radial-gradient(circle,#161616 0 2px,#222 2px 4px);
-  box-shadow:0 10px 0 rgba(0,0,0,.25),inset 0 0 0 4px #000}
-.rec::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 15%,rgba(255,255,255,.14) 20%,transparent 26% 65%,rgba(255,255,255,.1) 70%,transparent 76%)}
-.rec::after{content:"";position:absolute;width:5%;height:5%;left:47.5%;top:47.5%;border-radius:50%;background:var(--bg)}
-.rec i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,transparent 30%),conic-gradient(from 0deg,transparent 0 47%,rgba(244,195,79,.9) 47% 53%,transparent 53%);mask:radial-gradient(circle,transparent 0 22%,#000 22.5% 28%,transparent 28.5%);-webkit-mask:radial-gradient(circle,transparent 0 22%,#000 22.5% 28%,transparent 28.5%)}
-.spin .rec{animation:spin 1.8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin .rec{animation:none}.bar i{transition:none}}
+@media(max-width:520px){.deck{grid-template-columns:minmax(0,1fr)}.deck .emo{margin:0 auto}}
+.emo{min-width:clamp(150px,24vw,260px);min-height:clamp(120px,16vw,170px);padding:14px 18px;border-radius:22px;background:#fbf7ee;color:#1a1a1a;display:grid;place-items:center;text-align:center;font:clamp(40px,6.5vw,72px)/1.15 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;box-shadow:0 8px 0 rgba(0,0,0,.25),inset 0 0 0 4px var(--gold);overflow-wrap:anywhere;letter-spacing:.04em}
+.spin .emo{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@media(prefers-reduced-motion:reduce){.spin .emo{animation:none}.bar i{transition:none}}
 .k{margin:0;color:var(--gold);font-weight:800}
 .clue{margin:4px 0 0;color:var(--mut)}
 .ans{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:2px dashed var(--line)}
@@ -111,13 +106,13 @@ details summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;di
 #screen .sp{background:var(--bg2);border-radius:1em;padding:1em 1.4em}
 #screen .sp h2{font-size:1.25em;color:var(--mut);font-weight:600;margin:0 0 .4em}
 .stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6em;align-items:center}
-.stage .rec{width:min(30vw,15em)}
+.stage{grid-template-columns:minmax(0,1fr)!important;align-content:center;text-align:center}
+.stage .emo{font-size:6em;min-height:1.9em;min-width:0;width:100%;border-radius:.25em;padding:.15em .3em}
+.stage .timer,.stage #sBuzz{margin-inline:auto;width:fit-content}
 #sK{font-size:1.3em}
-#sClue{font-size:1.3em;color:var(--mut);margin:.2em 0 0}
 #sTimer{font-size:5em;margin-top:.2em}
 #sAns{margin-top:.6em}
 #sTitle{font:700 3.4em/1.02 "Mountains of Christmas",Georgia,serif;margin:0}
-#sArtist{font-size:1.7em;font-weight:600;color:var(--gold);margin:.15em 0 0}
 #sWait{font-size:1.5em;color:var(--mut);margin:.6em 0 0}
 #sBoard .row{grid-template-columns:2.4em minmax(0,1fr) auto;gap:.8em;padding:.4em 0}
 #sBoard .place{font-size:2.2em}
@@ -132,7 +127,7 @@ details summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;di
 .dots li.done{background:var(--card);color:var(--mut)}
 .dots li.on{background:var(--gold);color:#2a1d00}
 .dots li.rd{background:transparent;color:var(--gold);font-weight:600;padding-left:.2em}
-@media(max-width:800px){#screen .sg{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}.stage .rec{margin:0 auto}}
+@media(max-width:800px){#screen .sg{grid-template-columns:minmax(0,1fr)}.stage .emo{font-size:4em}}
 /* buzzers */
 .buzz{margin-top:16px;border-radius:12px;padding:12px 14px;background:var(--bg);border:2px solid var(--line)}
 .buzz.open{border-color:var(--gold)}
@@ -166,7 +161,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
 <body>
 <div id="host">
 <header class="band"><div class="snow"></div><div class="wrap">
-  <div><h1 id="ttl">Christmas guess the song</h1><p id="sub"></p></div>
+  <div><h1 id="ttl">Christmas emoji song quiz</h1><p id="sub"></p></div>
   <span class="status" id="status" role="status"></span>
 </div></header>
 
@@ -175,10 +170,10 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
     <section class="panel" aria-labelledby="hn">
       <h2 id="hn">Now playing</h2>
       <div class="deck" id="deck">
-        <div class="rec"><i></i></div>
+        <div class="emo" id="emo"></div>
         <div>
           <p class="k" id="pos"></p>
-          <p class="clue" id="clue"></p>
+          <p class="clue">Name the Christmas song from the emojis</p>
           <div class="trow"><span class="timer" id="timer">0:30</span>
             <span class="acts" style="margin:0"><button id="tGo">Start timer</button><button class="ghost" id="tStop">Stop</button></span></div>
         </div>
@@ -186,7 +181,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
       <div class="buzz" id="buzz" aria-live="polite"><p id="bzSt"></p><ol id="bzList"></ol>
         <div class="acts"><button id="bzOpen">Open buzzers</button><button class="ghost" id="bzNext">Wrong: next team</button><button class="ghost" id="bzClose">Close buzzers</button></div>
         <p class="note" id="bzKeys"></p></div>
-      <div class="ans" id="ans"><small id="ansK">Answer: only you can see this until you reveal it</small><b id="aT"></b><span id="aA"></span></div>
+      <div class="ans" id="ans"><small id="ansK">Answer: only you can see this until you reveal it</small><b id="aT"></b></div>
       <div class="acts"><button id="reveal" class="red">Reveal on big screen</button></div>
       <div class="nav"><button class="ghost" id="prev">◀ Previous</button><button class="ghost" id="undo" disabled>Undo</button><button id="next">Next song ▶</button></div>
     </section>
@@ -206,7 +201,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
     </section>
     <section class="panel" aria-labelledby="hb">
       <h2 id="hb">Big screen</h2>
-      <p class="note" style="margin-top:0">Open this link on the computer connected to the TV. It shows the song number, timer, clue, who buzzed, the revealed answer and standings, with no controls. Double-click it for full screen; press H to come back here. Play the music from your own phone or speaker.</p>
+      <p class="note" style="margin-top:0">Open this link on the computer connected to the TV. It shows the emojis, song number, timer, who buzzed, the revealed answer and standings, with no controls. Double-click it for full screen; press H to come back here. Play the music from your own phone or speaker.</p>
       <p class="note" id="syncNote"></p>
       <div class="link" style="margin-top:12px"><code id="scrUrl">https://claude.ai/artifact/QBTQgx1SQy8sAt2sTzojEP#display</code><button class="ghost" id="cpUrl">Copy link</button><button class="ghost" id="preview">Preview here</button></div>
       <div class="acts"><button class="ghost" id="padGo">Open the buzzer pad here</button></div>
@@ -232,7 +227,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
   <section class="panel mt">
     <details id="songBox">
       <summary>Edit the song list</summary>
-      <p class="note">One song per line: <b>Title | Artist | Round | Clue</b>. Round and clue are optional; the clue shows on the big screen before the reveal. The songs below are a sample set to replace with yours.</p>
+      <p class="note">One song per line: <b>Emojis | Title | Round</b>. Round is optional. Songs in a round called Bonus come last as a tie-breaker.</p>
       <textarea id="songs" aria-label="Song list" spellcheck="false"></textarea>
       <div class="acts"><button id="saveSongs">Save song list</button><button class="ghost" id="shuffle">Shuffle within rounds</button></div>
       <p class="note" id="songMsg" role="status"></p>
@@ -258,8 +253,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
       <summary>Game settings: names, points and timer</summary>
       <div class="setup" style="margin-top:12px">
         <label>Game name<input id="gname" maxlength="60"></label>
-        <label>Points for the title<input id="pT" type="number" inputmode="numeric" step="1"></label>
-        <label>Points for the artist<input id="pA" type="number" inputmode="numeric" step="1"></label>
+        <label>Points for a correct answer<input id="pT" type="number" inputmode="numeric" step="1"></label>
         <label>Timer (seconds)<input id="tLen" type="number" inputmode="numeric" min="5" max="600" step="5"></label>
       </div>
       <h3>Teams</h3>
@@ -278,14 +272,13 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
   <header class="sh"><div class="snow"></div><h1 id="sTtl"></h1><p id="sMsg"></p></header>
   <div class="sg">
     <section class="sp stage" id="sStage">
-      <div class="rec"><i></i></div>
+      <div class="emo" id="sEmo"></div>
       <div>
         <p class="k" id="sK"></p>
-        <p id="sClue"></p>
         <div class="timer" id="sTimer"></div>
-        <div id="sAns"><p id="sTitle"></p><p id="sArtist"></p></div>
+        <div id="sAns"><p id="sTitle"></p></div>
         <div id="sBuzz" hidden></div>
-        <p id="sWait">Name that song and the artist</p>
+        <p id="sWait">Name that Christmas song!</p>
       </div>
     </section>
     <section class="sp"><h2>Standings</h2><p class="lead" id="sLead"></p><div id="sBoard"></div></section>
@@ -298,28 +291,24 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
   <div id="pads"></div>
 </div>
 
-<script type="application/json" id="state">{"title":"Christmas guess the song","teams":["Red Team","Blue Team","Green Team","Yellow Team"],"pT":1,"pA":1,"tLen":30,"keys":["1","2","3","4"],"autoOpen":true,"snd":true,"cur":3,"rev":false,"tEnd":null,"msg":"","saved":0,"songs":[
-{"t":"White Christmas","a":"Bing Crosby","r":"Classics","c":"Released 1942","g":[[1,1],[1,0],[0,0],[0,1]]},
-{"t":"Jingle Bell Rock","a":"Bobby Helms","r":"Classics","c":"","g":[[1,0],[1,1],[1,0],[0,0]]},
-{"t":"Rockin' Around the Christmas Tree","a":"Brenda Lee","r":"Classics","c":"She was 13 when she recorded it","g":[[1,0],[0,0],[1,1],[1,0]]},
-{"t":"Let It Snow! Let It Snow! Let It Snow!","a":"Dean Martin","r":"Classics","c":""},
-{"t":"Have Yourself a Merry Little Christmas","a":"Judy Garland","r":"Classics","c":"From a 1944 film"},
-{"t":"All I Want for Christmas Is You","a":"Mariah Carey","r":"Modern hits","c":"Released 1994"},
-{"t":"Last Christmas","a":"Wham!","r":"Modern hits","c":""},
-{"t":"Santa Tell Me","a":"Ariana Grande","r":"Modern hits","c":""},
-{"t":"Underneath the Tree","a":"Kelly Clarkson","r":"Modern hits","c":""},
-{"t":"Mistletoe","a":"Justin Bieber","r":"Modern hits","c":""},
-{"t":"Feliz Navidad","a":"José Feliciano","r":"Party mix","c":"Sung in two languages"},
-{"t":"Happy Xmas (War Is Over)","a":"John Lennon and Yoko Ono","r":"Party mix","c":""},
-{"t":"Wonderful Christmastime","a":"Paul McCartney","r":"Party mix","c":""},
-{"t":"Merry Christmas Everyone","a":"Shakin' Stevens","r":"Party mix","c":""},
-{"t":"Run Rudolph Run","a":"Chuck Berry","r":"Party mix","c":""}]}</script>
+<script type="application/json" id="state">{"title": "Christmas emoji song quiz", "teams": ["Red Team", "Blue Team", "Green Team", "Yellow Team"], "pT": 1, "tLen": 30, "keys": ["1", "2", "3", "4"], "autoOpen": true, "snd": true, "cur": 0, "rev": false, "tEnd": null, "msg": "", "saved": 0, "songs": [
+{"e": "🎵🔔🪨", "t": "Jingle Bell Rock", "r": "Main round"}, 
+{"e": "😄✌️🌍", "t": "Joy to the World", "r": "Main round"}, 
+{"e": "❄️❄️❄️", "t": "Let It Snow! Let It Snow! Let It Snow!", "r": "Main round"}, 
+{"e": "🤫🌙", "t": "Silent Night", "r": "Main round"}, 
+{"e": "🎸🔁🎄", "t": "Rockin' Around the Christmas Tree", "r": "Main round"}, 
+{"e": "⬅️🎄", "t": "Last Christmas", "r": "Main round"}, 
+{"e": "👶🥶⛺", "t": "Baby It's Cold Outside", "r": "Main round"}, 
+{"e": "🦉👁️💭4️⃣🎄🫵", "t": "All I Want for Christmas Is You", "r": "Main round"}, 
+{"e": "🔴👃🦌", "t": "Rudolph the Red Nosed Reindeer", "r": "Main round"}, 
+{"e": "🎅🛷🏘️", "t": "Santa Claus Is Coming to Town", "r": "Main round"}, 
+{"e": "🌿💋", "t": "Mistletoe", "r": "Bonus (tie-breaker)"}]}</script>
 
 <script>
 {
 const TEMPLATE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const COLORS=['#e0283f','#2f8fe8','#2fbf5b','#f7d038','#e9e4d8','#ff8fb1','#b48cff','#ff9f43'];
-const DEF='Christmas guess the song',KEY='xmas-song-game-v1',MK='xmas-song-game-mode';
+const DEF='Christmas emoji song quiz',KEY='xmas-emoji-quiz-v1',MK='xmas-emoji-quiz-mode';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -328,7 +317,7 @@ try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.saved>(S.saved||0))S=l
 let hist=[],art=null,pubT=null;
 const N=()=>S.teams.length;
 const blank=()=>S.teams.map(()=>[0,0]);
-const pts=(g,i)=>g[i][0]*S.pT+g[i][1]*S.pA+(g[i][2]||0);
+const pts=(g,i)=>g[i][0]*S.pT+(g[i][2]||0);
 // a song's points per team, from title/artist ticks plus any extra
 function score(x){if(!x.g)return null;return S.teams.map((_,i)=>pts(x.g,i))}
 function totals(){return S.teams.map((_,i)=>S.songs.reduce((a,x)=>a+(x.g?pts(x.g,i):0),0))}
@@ -350,20 +339,19 @@ function posText(i){const x=S.songs[i],rs=S.songs.filter(y=>y.r===x.r),k=rs.inde
 
 function host(){
   const x=S.songs[S.cur];
-  $('pos').textContent=posText(S.cur);$('clue').textContent=x.c?'Clue: '+x.c:'No clue for this song';
-  $('aT').textContent=x.t;$('aA').textContent=x.a;
+  $('pos').textContent=posText(S.cur);$('emo').textContent=x.e||'?';
+  $('aT').textContent=x.t;
   $('ans').classList.toggle('on',!!S.rev);$('ansK').textContent=S.rev?'Revealed on the big screen':'Answer: only you can see this until you reveal it';
   $('reveal').textContent=S.rev?'Hide answer':'Reveal on big screen';
   $('prev').disabled=S.cur===0;$('next').disabled=S.cur>=S.songs.length-1;$('undo').disabled=!hist.length;
   const g=x.g||blank();
   $('award').innerHTML=S.teams.map((t,i)=>`<div class="aw"><span class="nm"><span class="orn" style="background:${COLORS[i%8]}"></span>${esc(t)}</span><span class="pt">${pts(g,i)}</span>
-    <div class="bt"><button class="${g[i][0]?'got':'no'}" data-k="0" data-i="${i}" aria-pressed="${!!g[i][0]}">Title ${g[i][0]?'✓':'+'+S.pT}</button>
-    <button class="${g[i][1]?'got':'no'}" data-k="1" data-i="${i}" aria-pressed="${!!g[i][1]}">Artist ${g[i][1]?'✓':'+'+S.pA}</button>
+    <div class="bt"><button class="${g[i][0]?'got':'no'}" data-k="0" data-i="${i}" aria-pressed="${!!g[i][0]}">Correct ${g[i][0]?'✓':'+'+S.pT}</button>
     <button class="sm" data-x="-1" data-i="${i}" aria-label="One point less for ${esc(t)}">−</button><button class="sm" data-x="1" data-i="${i}" aria-label="One extra point for ${esc(t)}">+</button></div></div>`).join('');
-  $('rule').textContent=`Tap Title or Artist when a team gets it right (tap again to take it back). − / + adjust for bonuses or penalties. Points: title ${S.pT}, artist ${S.pA}.`;
+  $('rule').textContent=`Tap Correct when a team names the song (tap again to take it back). − / + adjust for bonuses or penalties. A correct answer is worth ${S.pT}.`;
   const t=totals();
   $('list').innerHTML=`<thead><tr><th>#</th><th>Song</th>${S.teams.map((n,i)=>`<th><span class="orn" style="background:${COLORS[i%8]};display:inline-block;vertical-align:middle" title="${esc(n)}"></span> ${esc(n.split(' ')[0])}</th>`).join('')}<th></th></tr></thead><tbody>`+
-    S.songs.map((x,k)=>{const s=score(x);return`<tr class="${k===S.cur?'cur':''}"><td>${k+1}</td><td>${esc(x.t)}<small>${esc(x.a)}${x.r?' · '+esc(x.r):''}</small></td>${S.teams.map((_,i)=>`<td>${s?s[i]:'–'}</td>`).join('')}<td>${k===S.cur?'<b>Now</b>':`<button class="ghost" data-go="${k}">Go</button>`}</td></tr>`}).join('')+
+    S.songs.map((x,k)=>{const s=score(x);return`<tr class="${k===S.cur?'cur':''}"><td>${k+1}</td><td>${esc(x.t)}<small>${esc(x.e||'')}${x.r?' · '+esc(x.r):''}</small></td>${S.teams.map((_,i)=>`<td>${s?s[i]:'–'}</td>`).join('')}<td>${k===S.cur?'<b>Now</b>':`<button class="ghost" data-go="${k}">Go</button>`}</td></tr>`}).join('')+
     `<tr class="tot"><td></td><td>Total</td>${t.map(v=>`<td>${v}</td>`).join('')}<td></td></tr></tbody>`;
   $('totals').textContent=`${S.title||DEF}\n`+S.teams.map((n,i)=>`${n}: ${t[i]}`).join('\n');
   board($('board'),$('lead'));
@@ -372,14 +360,14 @@ function host(){
   if(document.activeElement!==$('msg'))$('msg').value=S.msg||'';
   const box=$('teams');if(!box.contains(document.activeElement))box.innerHTML=S.teams.map((n,i)=>`<div class="tk"><label>Team ${i+1}<input id="tn${i}" data-t="${i}" value="${esc(n)}" maxlength="40"></label><label>Buzzer key<input id="tk${i}" data-key="${i}" value="${esc(kname(keyOf(i)))}" readonly></label></div>`).join('');
   $('autoOpen').checked=S.autoOpen!==false;$('snd').checked=S.snd!==false;
-  for(const [id,v] of [['gname',T],['pT',S.pT],['pA',S.pA],['tLen',S.tLen]])if(document.activeElement!==$(id))$(id).value=v;
-  if(document.activeElement!==$('songs'))$('songs').value=S.songs.map(x=>[x.t,x.a,x.r,x.c].join(' | ').replace(/( \| )+$/,'')).join('\n');
+  for(const [id,v] of [['gname',T],['pT',S.pT],['tLen',S.tLen]])if(document.activeElement!==$(id))$(id).value=v;
+  if(document.activeElement!==$('songs'))$('songs').value=S.songs.map(x=>[x.e,x.t,x.r].join(' | ').replace(/( \| )+$/,'')).join('\n');
 }
 function screen(){
   const x=S.songs[S.cur];
   $('sTtl').textContent=S.title||DEF;$('sMsg').textContent=S.msg||'';
-  $('sK').textContent=posText(S.cur);$('sClue').textContent=!S.rev&&x.c?'Clue: '+x.c:'';
-  $('sAns').hidden=!S.rev;$('sWait').hidden=!!S.rev;$('sTitle').textContent=x.t;$('sArtist').textContent=x.a;
+  $('sK').textContent=posText(S.cur);$('sEmo').textContent=x.e||'?';
+  $('sAns').hidden=!S.rev;$('sWait').hidden=!!S.rev;$('sTitle').textContent=x.t;
   board($('sBoard'),$('sLead'));
   let last=null;
   $('sDots').innerHTML=S.songs.map((y,k)=>{const h=y.r&&y.r!==last?`<li class="rd">${esc(y.r)}</li>`:'';last=y.r;return h+`<li class="${k===S.cur?'on':y.g?'done':''}">${k+1}</li>`}).join('');
@@ -487,7 +475,7 @@ $('next').onclick=()=>{if(S.cur<S.songs.length-1)go(S.cur+1)};
 $('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());persist();all()};
 $('msg').onchange=e=>{const v=e.target.value.trim();change(()=>{S.msg=v})};
 $('gname').onchange=e=>{const v=e.target.value.trim();change(()=>{S.title=v||DEF})};
-for(const id of ['pT','pA'])$(id).onchange=e=>{const v=Math.round(+e.target.value);if(isFinite(v))change(()=>{S[id]=v})};
+for(const id of ['pT'])$(id).onchange=e=>{const v=Math.round(+e.target.value);if(isFinite(v))change(()=>{S[id]=v})};
 $('tLen').onchange=e=>{const v=Math.round(+e.target.value);if(v>=5&&v<=600)change(()=>{S.tLen=v})};
 $('teams').addEventListener('change',e=>{const i=e.target.dataset.t,v=e.target.value.trim();if(i!=null&&v)change(()=>{S.teams[i]=v})});
 $('addTeam').onclick=()=>{if(N()<8)change(()=>{S.keys=S.teams.map((_,j)=>keyOf(j));S.teams.push('Team '+(N()+1));S.keys.push(String(N()));S.songs.forEach(x=>x.g&&x.g.push([0,0]))})};
@@ -503,10 +491,11 @@ $('saveSongs').onclick=()=>{
   const lines=$('songs').value.split('\n').map(l=>l.trim()).filter(Boolean);
   if(!lines.length){$('songMsg').textContent='Add at least one song.';return}
   if(lines.length>200){$('songMsg').textContent='Keep it to 200 songs or fewer.';return}
-  const old=new Map(S.songs.map(x=>[x.t+'|'+x.a,x]));
-  const list=lines.map(l=>{const[t,a='',r='',c='']=l.split('|').map(s=>s.trim());const o=old.get(t+'|'+a);const y={t:t.slice(0,80),a:a.slice(0,80),r:r.slice(0,40),c:c.slice(0,120)};if(o&&o.g)y.g=o.g;return y});
-  const curKey=S.songs[S.cur].t+'|'+S.songs[S.cur].a;
-  change(()=>{S.songs=list;const k=list.findIndex(y=>y.t+'|'+y.a===curKey);S.cur=k>=0?k:0;if(k<0){S.rev=false;S.tEnd=null}});
+  const old=new Map(S.songs.map(x=>[x.t,x]));
+  const bad=lines.find(l=>!(l.split('|')[1]||'').trim());if(bad){$('songMsg').textContent=`This line needs emojis, then | and the title: ${bad}`;return}
+  const list=lines.map(l=>{const[e,t,r='']=l.split('|').map(s=>s.trim());const o=old.get(t);const y={e:e.slice(0,60),t:t.slice(0,80),r:r.slice(0,40)};if(o&&o.g)y.g=o.g;return y});
+  const curKey=S.songs[S.cur].t;
+  change(()=>{S.songs=list;const k=list.findIndex(y=>y.t===curKey);S.cur=k>=0?k:0;if(k<0){S.rev=false;S.tEnd=null}});
   $('songMsg').textContent=`Saved ${list.length} songs.`;
 };
 $('shuffle').onclick=()=>{
@@ -534,8 +523,8 @@ addEventListener('storage',e=>{
 });
 // export / import
 const ioMsg=t=>{$('ioMsg').textContent=t};
-const exportText=()=>JSON.stringify({app:'xmas-song-game',version:1,title:S.title||DEF,teams:S.teams,keys:S.teams.map((_,i)=>keyOf(i)),pointsTitle:S.pT,pointsArtist:S.pA,timer:S.tLen,
-  songs:S.songs.map(x=>({title:x.t,artist:x.a,round:x.r||'',clue:x.c||'',points:x.g||null}))},null,2);
+const exportText=()=>JSON.stringify({app:'xmas-emoji-quiz',version:1,title:S.title||DEF,teams:S.teams,keys:S.teams.map((_,i)=>keyOf(i)),points:S.pT,timer:S.tLen,
+  songs:S.songs.map(x=>({emojis:x.e||'',title:x.t,round:x.r||'',scores:x.g||null}))},null,2);
 function parseImport(txt){
   let d;try{d=JSON.parse(txt)}catch(e){throw new Error('That is not valid game data (could not read JSON).')}
   const teams=d&&d.teams,songs=d&&d.songs;
@@ -543,9 +532,9 @@ function parseImport(txt){
   if(!Array.isArray(songs)||!songs.length||songs.length>200)throw new Error('The data needs between 1 and 200 songs.');
   const num=(v,f)=>isFinite(+v)&&v!==null&&v!==''?Math.round(+v):f;
   return{title:String(d.title||DEF).slice(0,60),teams:teams.map(t=>t.trim().slice(0,40)),keys:teams.map((_,i)=>String((d.keys&&d.keys[i])||i+1).slice(0,12)),
-    pT:num(d.pointsTitle,1),pA:num(d.pointsArtist,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoOpen:S.autoOpen,snd:S.snd,cur:0,rev:false,tEnd:null,msg:'',
-    songs:songs.map((x,k)=>{const y={t:String(x.title??x.t??'Song '+(k+1)).slice(0,80),a:String(x.artist??x.a??'').slice(0,80),r:String(x.round??x.r??'').slice(0,40),c:String(x.clue??x.c??'').slice(0,120)};
-      const g=x.points??x.g;if(Array.isArray(g)&&g.length===teams.length&&g.every(r=>Array.isArray(r)&&r.every(v=>isFinite(+v))))y.g=g.map(r=>[+r[0]?1:0,+r[1]?1:0,Math.round(+r[2]||0)]);return y})};
+    pT:num(d.points??d.pointsTitle,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoOpen:S.autoOpen,snd:S.snd,cur:0,rev:false,tEnd:null,msg:'',
+    songs:songs.map((x,k)=>{const y={e:String(x.emojis??x.e??'').slice(0,60),t:String(x.title??x.t??'Song '+(k+1)).slice(0,80),r:String(x.round??x.r??'').slice(0,40)};
+      const g=x.scores??x.points??x.g;if(Array.isArray(g)&&g.length===teams.length&&g.every(r=>Array.isArray(r)&&r.every(v=>isFinite(+v))))y.g=g.map(r=>[+r[0]?1:0,+r[1]?1:0,Math.round(+r[2]||0)]);return y})};
 }
 function doImport(txt){try{const n=parseImport(txt);change(()=>{S=n});clearB();ioMsg(`Imported "${S.title}": ${N()} teams, ${S.songs.length} songs.`);$('paste').value=''}catch(e){ioMsg(e.message)}}
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(exportText());ioMsg('Game data copied. Paste it into a note or message to keep it.')}catch(e){$('paste').value=exportText();$('paste').select();ioMsg('Copy was blocked, so the data is in the box below: select it and copy.')}};

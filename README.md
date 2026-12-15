@@ -1,13 +1,13 @@
-# Christmas guess the song
+# Christmas emoji song quiz
 
-A guess-the-song game for a Christmas party with 4 teams (Red, Blue, Green, Yellow), with buzzers. The host plays each song from their own phone or speaker. The page runs the timer, shows who buzzed in first, reveals the answer and keeps score.
+An emoji quiz for a Christmas party with 4 teams (Red, Blue, Green, Yellow), with buzzers. Each Christmas song is shown as a row of emojis (🎵🔔🪨 is Jingle Bell Rock), and teams race to name it. The page runs the timer, shows who buzzed in first, reveals the answer and keeps score.
 
 It is one file, `index.html`, with no build step or install. To change anything, edit that file.
 
 ## Three views
 
-- **Host controls:** open `index.html`. Start the timer, see who buzzed, see the answer before anyone else, reveal it, award points (title and artist, plus − / + for bonuses), move between songs, and undo.
-- **Big screen:** open `index.html#display` on the TV or projector. It shows the song number and round, the countdown, a clue, who buzzed, the revealed answer, the standings and the song progress. Double-click it for full screen.
+- **Host controls:** open `index.html`. Start the timer, see who buzzed, see the answer before anyone else, reveal it, award points (**Correct**, plus − / + for bonuses), move between songs, and undo.
+- **Big screen:** open `index.html#display` on the TV or projector. It shows the emojis, the song number and round, the countdown, who buzzed, the revealed answer, the standings and the song progress. Double-click it for full screen.
 - **Buzzer pad:** open `index.html#buzzer` on a laptop or tablet the teams share. It shows one big button per team. The first tap wins and a sound plays.
 
 To go back to the host controls from the big screen or the buzzer pad, press **H**.
@@ -22,17 +22,31 @@ To go back to the host controls from the big screen or the buzzer pad, press **H
 
 ## Songs
 
-The page starts with 15 sample Christmas songs in three rounds, and sample points on the first three songs. Clear the points with **Reset all points** in *Game settings*.
+The quiz comes with 10 songs plus a bonus tie-breaker:
 
-To use your own songs, open **Edit the song list** and write one song per line:
+| Emojis | Song |
+|---|---|
+| 🎵🔔🪨 | Jingle Bell Rock |
+| 😄✌️🌍 | Joy to the World |
+| ❄️❄️❄️ | Let It Snow! Let It Snow! Let It Snow! |
+| 🤫🌙 | Silent Night |
+| 🎸🔁🎄 | Rockin' Around the Christmas Tree |
+| ⬅️🎄 | Last Christmas |
+| 👶🥶⛺ | Baby It's Cold Outside |
+| 🦉👁️💭4️⃣🎄🫵 | All I Want for Christmas Is You |
+| 🔴👃🦌 | Rudolph the Red Nosed Reindeer |
+| 🎅🛷🏘️ | Santa Claus Is Coming to Town |
+| 🌿💋 | Mistletoe (bonus, tie-breaker) |
+
+To change them, open **Edit the song list** on the page and write one song per line:
 
 ```
-Title | Artist | Round | Clue
+Emojis | Title | Round
 ```
 
-Round and clue are optional. The clue shows on the big screen until the answer is revealed. **Shuffle within rounds** mixes up the order.
+Round is optional. **Shuffle within rounds** mixes up the order but keeps each round together, so the bonus stays last.
 
-To change the starting songs for everyone who opens the page, edit the JSON in `<script type="application/json" id="state">` near the bottom of `index.html`.
+To change the starting songs for everyone who opens the page, edit the JSON in `<script type="application/json" id="state">` near the bottom of `index.html`. Each song is `{"e":"emojis","t":"Title","r":"Round"}`.
 
 ## Saving and syncing
 
