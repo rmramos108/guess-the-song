@@ -283,17 +283,12 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
 </div>
 
 <script type="application/json" id="state">{"title": "Christmas emoji song quiz", "teams": ["Red Team", "Blue Team", "Green Team", "Yellow Team"], "pT": 1, "tLen": 30, "cur": 0, "rev": false, "tEnd": null, "msg": "", "saved": 0, "songs": [
-{"e": "🎵🔔🪨", "t": "Jingle Bell Rock", "r": "Main round"}, 
-{"e": "😄✌️🌍", "t": "Joy to the World", "r": "Main round"}, 
 {"e": "❄️❄️❄️", "t": "Let It Snow! Let It Snow! Let It Snow!", "r": "Main round"}, 
-{"e": "🤫🌙", "t": "Silent Night", "r": "Main round"}, 
-{"e": "🎸🔁🎄", "t": "Rockin' Around the Christmas Tree", "r": "Main round"}, 
-{"e": "⬅️🎄", "t": "Last Christmas", "r": "Main round"}, 
 {"e": "👶🥶⛺", "t": "Baby It's Cold Outside", "r": "Main round"}, 
-{"e": "🦉👁️💭4️⃣🎄🫵", "t": "All I Want for Christmas Is You", "r": "Main round"}, 
-{"e": "🔴👃🦌", "t": "Rudolph the Red Nosed Reindeer", "r": "Main round"}, 
 {"e": "🎅🛷🏘️", "t": "Santa Claus Is Coming to Town", "r": "Main round"}, 
-{"e": "🌿💋", "t": "Mistletoe", "r": "Bonus (tie-breaker)"}], "intro": true}</script>
+{"e": "🎸🔁🎄", "t": "Rockin' Around the Christmas Tree", "r": "Main round"}, 
+{"e": "🦉👁️💭4️⃣🎄🫵", "t": "All I Want for Christmas Is You", "r": "Main round"}, 
+{"e": "🌿💋", "t": "Mistletoe", "r": "Bonus (tie-breaker)"}], "intro": true, "seed": 2}</script>
 
 <script>
 {
@@ -304,7 +299,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S=JSON.parse($('state').textContent);
-try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.saved>(S.saved||0))S=l}catch(e){}
+// a game saved in this browser wins only if it started from this same song set (seed)
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.saved>(S.saved||0)&&(l.seed||1)===(S.seed||1))S=l}catch(e){}
 let hist=[],art=null,pubT=null;
 const N=()=>S.teams.length;
 const blank=()=>S.teams.map(()=>[0,0]);
@@ -543,7 +539,7 @@ function parseImport(txt){
   if(!Array.isArray(songs)||!songs.length||songs.length>200)throw new Error('The data needs between 1 and 200 songs.');
   const num=(v,f)=>isFinite(+v)&&v!==null&&v!==''?Math.round(+v):f;
   return{title:String(d.title||DEF).slice(0,60),teams:teams.map(t=>t.trim().slice(0,40)),
-    pT:num(d.points??d.pointsTitle,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoT:S.autoT,music:S.music,vol:S.vol,cur:0,rev:false,tEnd:null,intro:true,msg:'',
+    pT:num(d.points??d.pointsTitle,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoT:S.autoT,music:S.music,vol:S.vol,cur:0,rev:false,tEnd:null,intro:true,seed:S.seed,msg:'',
     songs:songs.map((x,k)=>{const y={e:String(x.emojis??x.e??'').slice(0,60),t:String(x.title??x.t??'Song '+(k+1)).slice(0,80),r:String(x.round??x.r??'').slice(0,40)};const m=x.music??x.m,ms=+(x.musicStart??x.ms);if(m)y.m=String(m).slice(0,300);if(ms>0)y.ms=Math.round(ms);
       const g=x.scores??x.points??x.g;if(Array.isArray(g)&&g.length===teams.length&&g.every(r=>Array.isArray(r)&&r.every(v=>isFinite(+v))))y.g=g.map(r=>[+r[0]?1:0,+r[1]?1:0,Math.round(+r[2]||0)]);return y})};
 }

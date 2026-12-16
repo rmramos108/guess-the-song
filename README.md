@@ -20,20 +20,15 @@ To show the emojis without starting the timer and music, turn off *Start the tim
 
 ## Songs
 
-The quiz comes with 10 songs plus a bonus tie-breaker:
+The quiz comes with 5 songs plus a bonus tie-breaker:
 
 | Emojis | Song |
 |---|---|
-| 🎵🔔🪨 | Jingle Bell Rock |
-| 😄✌️🌍 | Joy to the World |
 | ❄️❄️❄️ | Let It Snow! Let It Snow! Let It Snow! |
-| 🤫🌙 | Silent Night |
-| 🎸🔁🎄 | Rockin' Around the Christmas Tree |
-| ⬅️🎄 | Last Christmas |
 | 👶🥶⛺ | Baby It's Cold Outside |
-| 🦉👁️💭4️⃣🎄🫵 | All I Want for Christmas Is You |
-| 🔴👃🦌 | Rudolph the Red Nosed Reindeer |
 | 🎅🛷🏘️ | Santa Claus Is Coming to Town |
+| 🎸🔁🎄 | Rockin' Around the Christmas Tree |
+| 🦉👁️💭4️⃣🎄🫵 | All I Want for Christmas Is You |
 | 🌿💋 | Mistletoe (bonus, tie-breaker) |
 
 To change them, open **Edit the song list** on the page and write one song per line:
@@ -44,7 +39,7 @@ Emojis | Title | Round
 
 Round is optional. **Shuffle within rounds** mixes up the order but keeps each round together, so the bonus stays last.
 
-To change the starting songs for everyone who opens the page, edit the JSON in `<script type="application/json" id="state">` near the bottom of `index.html`. Each song is `{"e":"emojis","t":"Title","r":"Round"}`.
+To change the starting songs for everyone who opens the page, edit the JSON in `<script type="application/json" id="state">` near the bottom of `index.html`. Each song is `{"e":"emojis","t":"Title","r":"Round"}`. When you change them, also raise the `"seed"` number at the end, so browsers that saved the old songs load the new ones.
 
 ## Music during the countdown
 
