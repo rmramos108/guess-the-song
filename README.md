@@ -48,6 +48,19 @@ Round is optional. **Shuffle within rounds** mixes up the order but keeps each r
 
 To change the starting songs for everyone who opens the page, edit the JSON in `<script type="application/json" id="state">` near the bottom of `index.html`. Each song is `{"e":"emojis","t":"Title","r":"Round"}`.
 
+## Music during the countdown
+
+Each song can have a music clip, for example an instrumental or karaoke version. It plays on the host's computer when the timer starts, and fades out when time is up or the answer is revealed. Play it through the TV or a speaker.
+
+There are two ways to add a clip:
+
+- **Choose music file (recommended):** on the host page, go to the song and click **Choose music file**. The file stays in that browser on that computer and survives a refresh. It is not uploaded anywhere, so do this on the computer you'll use at the party.
+- **A file in this repository:** put the file in the `audio` folder, then add its path to the song's line in **Edit the song list**, for example `🤫🌙 | Silent Night | Main round | audio/silent-night.mp3 | 12`. The last number is the second to start from. Files here are public: anyone with the link can download them.
+
+**Start at** sets the second the clip starts from, so you can skip an intro. **Preview** plays a clip so you can check it. Turn the music off, or change the volume, in *Game settings*.
+
+Only use music you have the right to use. Most of these songs are copyrighted, so don't put copies of them in this public repository. Use **Choose music file** for those, with a track you bought.
+
 ## Saving and syncing
 
 - Everything is saved in the browser (localStorage), so a refresh keeps it.

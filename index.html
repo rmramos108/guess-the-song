@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christmas emoji song quiz</title>
-<meta name="claude:search" content="A Christmas party emoji quiz for four teams: each Christmas song is shown as a row of emojis and teams race to name it. It has a host control view, a big-screen view for a TV or projector, and a buzzer pad of big team buttons where the first team to buzz in wins. The host runs a countdown, reveals the title and awards points. Styled in pine green, cranberry red and gold, like a pictogram or rebus puzzle game.">
+<meta name="claude:search" content="A Christmas party emoji quiz for four teams: each Christmas song is shown as a row of emojis and teams race to name it. It has a host control view, a big-screen view for a TV or projector, and a buzzer pad of big team buttons where the first team to buzz in wins. The host runs a countdown, with an optional music clip for each song, reveals the title and awards points. Styled in pine green, cranberry red and gold, like a pictogram or rebus puzzle game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -156,6 +156,14 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
 #pads button.out,#pads.shut button{opacity:.4}
 #pads button:active{transform:translateY(4px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
 @media(prefers-reduced-motion:reduce){#pads button:active{transform:none}}
+/* music */
+.mus{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mus .mn{flex:1 1 100%;margin:0;font-weight:600;overflow-wrap:anywhere}
+.mus .fl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--gold);color:#2a1d00;font-weight:600;cursor:pointer}
+.mus .at{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
+.mus .at input{width:5.5em;text-align:center}
+.mus .note{flex:1 1 100%;margin:0}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -177,6 +185,14 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
           <div class="trow"><span class="timer" id="timer">0:30</span>
             <span class="acts" style="margin:0"><button id="tGo">Start timer</button><button class="ghost" id="tStop">Stop</button></span></div>
         </div>
+      </div>
+      <div class="mus" aria-labelledby="musName">
+        <p class="mn" id="musName"></p>
+        <label class="fl" for="musFile">Choose music file</label>
+        <input type="file" id="musFile" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="position:absolute;width:1px;height:1px;opacity:0">
+        <label class="at">Start at<input id="musAt" type="number" inputmode="numeric" min="0" step="1">seconds</label>
+        <button class="ghost" id="musTry">Preview</button><button class="ghost" id="musDel">Remove</button>
+        <p class="note" id="musMsg" role="status">Plays on this computer when you start the timer, and fades out when time is up or you reveal the answer.</p>
       </div>
       <div class="buzz" id="buzz" aria-live="polite"><p id="bzSt"></p><ol id="bzList"></ol>
         <div class="acts"><button id="bzOpen">Open buzzers</button><button class="ghost" id="bzNext">Wrong: next team</button><button class="ghost" id="bzClose">Close buzzers</button></div>
@@ -227,7 +243,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
   <section class="panel mt">
     <details id="songBox">
       <summary>Edit the song list</summary>
-      <p class="note">One song per line: <b>Emojis | Title | Round</b>. Round is optional. Songs in a round called Bonus come last as a tie-breaker.</p>
+      <p class="note">One song per line: <b>Emojis | Title | Round | Music file | Start second</b>. Everything after the title is optional. Music file is a path such as <b>audio/silent-night.mp3</b> (a file in this site's audio folder). Music you choose with Choose music file stays on this computer and isn't listed here.</p>
       <textarea id="songs" aria-label="Song list" spellcheck="false"></textarea>
       <div class="acts"><button id="saveSongs">Save song list</button><button class="ghost" id="shuffle">Shuffle within rounds</button></div>
       <p class="note" id="songMsg" role="status"></p>
@@ -260,7 +276,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--g
       <div class="setup" id="teams"></div>
       <p class="note">To set a buzzer key, click its box and press the key (or press a USB game-show buzzer that types a key).</p>
       <h3>Buzzers</h3>
-      <div class="setup"><label class="chk"><input type="checkbox" id="autoOpen">Open buzzers when the timer starts</label><label class="chk"><input type="checkbox" id="snd">Play a sound for the first buzz</label></div>
+      <div class="setup"><label class="chk"><input type="checkbox" id="autoOpen">Open buzzers when the timer starts</label><label class="chk"><input type="checkbox" id="snd">Play a sound for the first buzz</label><label class="chk"><input type="checkbox" id="music">Play each song's music during the countdown</label><label>Music volume<input type="range" id="vol" min="0" max="1" step="0.05"></label></div>
       <div class="acts"><button class="ghost" id="addTeam">Add a team</button><button class="ghost" id="rmTeam">Remove last team</button><button class="red" id="reset">Reset all points</button></div>
       <p class="note" id="resetMsg"></p>
     </details>
@@ -361,7 +377,7 @@ function host(){
   const box=$('teams');if(!box.contains(document.activeElement))box.innerHTML=S.teams.map((n,i)=>`<div class="tk"><label>Team ${i+1}<input id="tn${i}" data-t="${i}" value="${esc(n)}" maxlength="40"></label><label>Buzzer key<input id="tk${i}" data-key="${i}" value="${esc(kname(keyOf(i)))}" readonly></label></div>`).join('');
   $('autoOpen').checked=S.autoOpen!==false;$('snd').checked=S.snd!==false;
   for(const [id,v] of [['gname',T],['pT',S.pT],['tLen',S.tLen]])if(document.activeElement!==$(id))$(id).value=v;
-  if(document.activeElement!==$('songs'))$('songs').value=S.songs.map(x=>[x.e,x.t,x.r].join(' | ').replace(/( \| )+$/,'')).join('\n');
+  if(document.activeElement!==$('songs'))$('songs').value=S.songs.map(x=>[x.e,x.t,x.r||'',x.m||'',x.ms?String(x.ms):''].join(' | ').replace(/( \| )+$/,'')).join('\n');
 }
 function screen(){
   const x=S.songs[S.cur];
@@ -377,10 +393,71 @@ function tick(){
   const left=S.tEnd?Math.max(0,Math.ceil((S.tEnd-Date.now())/1000)):null;
   const txt=left==null?mmss(S.tLen):left>0?mmss(left):"Time's up!";
   for(const id of ['timer','sTimer']){$(id).textContent=txt;$(id).classList.toggle('up',left===0)}
+  if(musOn&&!(left>0)){musOn=false;stopM()}
   const run=left>0;$('deck').classList.toggle('spin',run);$('sStage').classList.toggle('spin',run);
   $('sTimer').hidden=!!S.rev&&!run;
 }
-function all(){host();screen();tick();drawB()}
+function all(){host();screen();tick();drawB();prep();drawM()}
+
+// ---- music: one clip per song, played on this computer during the countdown.
+// A file chosen here is kept in this browser (IndexedDB, keyed by song title); a path in the song list (x.m) comes with the site.
+const au=new Audio();au.preload='auto';
+let musUrl=null,musOn=false,musPrev=false,fadeT=null;
+const clips=new Map();
+const idb=new Promise(res=>{try{const r=indexedDB.open('xmas-emoji-quiz-music',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function store(mode,fn){const db=await idb;if(!db)return null;return new Promise(res=>{try{const q=fn(db.transaction('clips',mode).objectStore('clips'));q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})}
+const srcOf=x=>(clips.get(x.t)||{}).url||x.m||null;
+function prep(){
+  const u=srcOf(S.songs[S.cur]);if(u===musUrl)return;
+  stopM(true);musUrl=u;musOn=musPrev=false;
+  if(u){au.src=u;au.load()}else au.removeAttribute('src');
+}
+function playM(){
+  if(S.music===false||!musUrl)return false;
+  clearInterval(fadeT);au.volume=S.vol??.8;
+  const t=+S.songs[S.cur].ms||0;
+  if(au.readyState>=1){try{au.currentTime=t}catch(e){}}else au.addEventListener('loadedmetadata',()=>{try{au.currentTime=t}catch(e){}},{once:true});
+  au.play().then(()=>{$('musMsg').textContent='Playing…'}).catch(()=>{musOn=musPrev=false;drawM();$('musMsg').textContent='The browser could not play this music file. Check the file, or press Preview once to allow sound.'});
+  musOn=true;return true;
+}
+function stopM(now){
+  clearInterval(fadeT);if(au.paused)return;
+  if(now){au.pause();return}
+  fadeT=setInterval(()=>{au.volume=Math.max(0,au.volume-.06);if(au.volume<=.01){clearInterval(fadeT);au.pause()}},80);
+}
+const musNote=$('musMsg').textContent;
+au.addEventListener('pause',()=>{musPrev=false;$('musMsg').textContent=musNote;drawM()});
+function drawM(){
+  const x=S.songs[S.cur],c=clips.get(x.t);
+  $('musName').textContent=c?`♪ ${c.name} (saved on this computer)`:x.m?`♪ ${x.m}`:'No music for this song';
+  if(document.activeElement!==$('musAt'))$('musAt').value=x.ms||0;
+  $('musDel').disabled=!c&&!x.m;$('musTry').disabled=!musUrl;
+  $('musTry').textContent=musPrev?'Stop preview':'Preview';
+  $('music').checked=S.music!==false;if(document.activeElement!==$('vol'))$('vol').value=S.vol??.8;
+}
+$('musTry').onclick=()=>{if(musPrev){stopM(true);musPrev=false}else{const was=S.music;S.music=true;musPrev=playM();musOn=false;S.music=was}drawM()};
+$('musAt').onchange=e=>{const v=Math.max(0,Math.round(+e.target.value)||0);change(()=>{S.songs[S.cur].ms=v})};
+$('musFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const t=S.songs[S.cur].t,old=clips.get(t);if(old)URL.revokeObjectURL(old.url);
+  clips.set(t,{name:f.name,url:URL.createObjectURL(f)});
+  const ok=await store('readwrite',s=>s.put({name:f.name,blob:f},t));
+  $('musMsg').textContent=ok!=null?`Saved ${f.name} for this song on this computer.`:`Using ${f.name} until this page reloads (this browser can't save it).`;
+  musUrl=undefined;prep();drawM();
+};
+$('musDel').onclick=async()=>{
+  const x=S.songs[S.cur],c=clips.get(x.t);
+  if(c){URL.revokeObjectURL(c.url);clips.delete(x.t);await store('readwrite',s=>s.delete(x.t));$('musMsg').textContent='Removed the music saved on this computer.';prep();drawM()}
+  else if(x.m)change(()=>{delete S.songs[S.cur].m;delete S.songs[S.cur].ms});
+};
+$('music').onchange=e=>{const v=e.target.checked;if(!v)stopM(true);change(()=>{S.music=v})};
+$('vol').oninput=e=>{au.volume=+e.target.value};
+$('vol').onchange=e=>{const v=+e.target.value;change(()=>{S.vol=v})};
+(async()=>{
+  const ks=await store('readonly',s=>s.getAllKeys())||[],vs=await store('readonly',s=>s.getAll())||[];
+  ks.forEach((k,i)=>{const v=vs[i];if(v&&v.blob)clips.set(k,{name:v.name||'music',url:URL.createObjectURL(v.blob)})});
+  if(ks.length){musUrl=undefined;prep();drawM()}
+})();
 
 // ---- buzzers: kept on this device only (localStorage), shared instantly between its windows
 const BK=KEY+'-buzz';
@@ -467,7 +544,7 @@ document.addEventListener('click',e=>{
   change(()=>{const x=S.songs[S.cur];if(!x.g)x.g=blank();const r=x.g[+i];
     if(b.dataset.k!=null)r[+b.dataset.k]=r[+b.dataset.k]?0:1;else r[2]=(r[2]||0)+ +b.dataset.x});
 });
-$('tGo').onclick=()=>{change(()=>{S.tEnd=Date.now()+S.tLen*1000});if(S.autoOpen!==false)openB()};
+$('tGo').onclick=()=>{playM();change(()=>{S.tEnd=Date.now()+S.tLen*1000});if(S.autoOpen!==false)openB()};
 $('tStop').onclick=()=>change(()=>{S.tEnd=null});
 $('reveal').onclick=()=>{change(()=>{S.rev=!S.rev;if(S.rev)S.tEnd=null;const x=S.songs[S.cur];if(S.rev&&!x.g)x.g=blank()});if(S.rev&&B.open){B.open=false;saveB()}};
 $('prev').onclick=()=>{if(S.cur>0)go(S.cur-1)};
@@ -493,7 +570,7 @@ $('saveSongs').onclick=()=>{
   if(lines.length>200){$('songMsg').textContent='Keep it to 200 songs or fewer.';return}
   const old=new Map(S.songs.map(x=>[x.t,x]));
   const bad=lines.find(l=>!(l.split('|')[1]||'').trim());if(bad){$('songMsg').textContent=`This line needs emojis, then | and the title: ${bad}`;return}
-  const list=lines.map(l=>{const[e,t,r='']=l.split('|').map(s=>s.trim());const o=old.get(t);const y={e:e.slice(0,60),t:t.slice(0,80),r:r.slice(0,40)};if(o&&o.g)y.g=o.g;return y});
+  const list=lines.map(l=>{const[e,t,r='',m='',at='']=l.split('|').map(s=>s.trim());const o=old.get(t);const y={e:e.slice(0,60),t:t.slice(0,80),r:r.slice(0,40)};if(m)y.m=m.slice(0,300);if(+at>0)y.ms=Math.round(+at);if(o&&o.g)y.g=o.g;return y});
   const curKey=S.songs[S.cur].t;
   change(()=>{S.songs=list;const k=list.findIndex(y=>y.t===curKey);S.cur=k>=0?k:0;if(k<0){S.rev=false;S.tEnd=null}});
   $('songMsg').textContent=`Saved ${list.length} songs.`;
@@ -524,7 +601,7 @@ addEventListener('storage',e=>{
 // export / import
 const ioMsg=t=>{$('ioMsg').textContent=t};
 const exportText=()=>JSON.stringify({app:'xmas-emoji-quiz',version:1,title:S.title||DEF,teams:S.teams,keys:S.teams.map((_,i)=>keyOf(i)),points:S.pT,timer:S.tLen,
-  songs:S.songs.map(x=>({emojis:x.e||'',title:x.t,round:x.r||'',scores:x.g||null}))},null,2);
+  songs:S.songs.map(x=>({emojis:x.e||'',title:x.t,round:x.r||'',music:x.m||'',musicStart:x.ms||0,scores:x.g||null}))},null,2);
 function parseImport(txt){
   let d;try{d=JSON.parse(txt)}catch(e){throw new Error('That is not valid game data (could not read JSON).')}
   const teams=d&&d.teams,songs=d&&d.songs;
@@ -532,8 +609,8 @@ function parseImport(txt){
   if(!Array.isArray(songs)||!songs.length||songs.length>200)throw new Error('The data needs between 1 and 200 songs.');
   const num=(v,f)=>isFinite(+v)&&v!==null&&v!==''?Math.round(+v):f;
   return{title:String(d.title||DEF).slice(0,60),teams:teams.map(t=>t.trim().slice(0,40)),keys:teams.map((_,i)=>String((d.keys&&d.keys[i])||i+1).slice(0,12)),
-    pT:num(d.points??d.pointsTitle,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoOpen:S.autoOpen,snd:S.snd,cur:0,rev:false,tEnd:null,msg:'',
-    songs:songs.map((x,k)=>{const y={e:String(x.emojis??x.e??'').slice(0,60),t:String(x.title??x.t??'Song '+(k+1)).slice(0,80),r:String(x.round??x.r??'').slice(0,40)};
+    pT:num(d.points??d.pointsTitle,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoOpen:S.autoOpen,snd:S.snd,music:S.music,vol:S.vol,cur:0,rev:false,tEnd:null,msg:'',
+    songs:songs.map((x,k)=>{const y={e:String(x.emojis??x.e??'').slice(0,60),t:String(x.title??x.t??'Song '+(k+1)).slice(0,80),r:String(x.round??x.r??'').slice(0,40)};const m=x.music??x.m,ms=+(x.musicStart??x.ms);if(m)y.m=String(m).slice(0,300);if(ms>0)y.ms=Math.round(ms);
       const g=x.scores??x.points??x.g;if(Array.isArray(g)&&g.length===teams.length&&g.every(r=>Array.isArray(r)&&r.every(v=>isFinite(+v))))y.g=g.map(r=>[+r[0]?1:0,+r[1]?1:0,Math.round(+r[2]||0)]);return y})};
 }
 function doImport(txt){try{const n=parseImport(txt);change(()=>{S=n});clearB();ioMsg(`Imported "${S.title}": ${N()} teams, ${S.songs.length} songs.`);$('paste').value=''}catch(e){ioMsg(e.message)}}
