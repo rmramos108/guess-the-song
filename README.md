@@ -1,24 +1,22 @@
 # Christmas emoji song quiz
 
-An emoji quiz for a Christmas party with 4 teams (Red, Blue, Green, Yellow), with buzzers. Each Christmas song is shown as a row of emojis (🎵🔔🪨 is Jingle Bell Rock), and teams race to name it. The page runs the timer, shows who buzzed in first, reveals the answer and keeps score.
+An emoji quiz for a Christmas party with 4 teams (Red, Blue, Green, Yellow). Each Christmas song is shown as a row of emojis (🎵🔔🪨 is Jingle Bell Rock), and teams race to name it. The page shows a get-ready page before each song, runs the timer and music, reveals the answer and keeps score.
 
 It is one file, `index.html`, with no build step or install. To change anything, edit that file.
 
-## Three views
+## Two views
 
-- **Host controls:** open `index.html`. Start the timer, see who buzzed, see the answer before anyone else, reveal it, award points (**Correct**, plus − / + for bonuses), move between songs, and undo.
-- **Big screen:** open `index.html#display` on the TV or projector. It shows the emojis, the song number and round, the countdown, who buzzed, the revealed answer, the standings and the song progress. Double-click it for full screen.
-- **Buzzer pad:** open `index.html#buzzer` on a laptop or tablet the teams share. It shows one big button per team. The first tap wins and a sound plays.
+- **Host controls:** open `index.html`. Start each song, see the answer before anyone else, reveal it, award points (**Correct**, plus − / + for bonuses), move between songs, and undo.
+- **Big screen:** open `index.html#display` on the TV or projector. It shows the get-ready page, the emojis, the song number and round, the countdown, the revealed answer, the standings and the song progress. Double-click it for full screen, and press **H** to go back to the host controls.
 
-To go back to the host controls from the big screen or the buzzer pad, press **H**.
+## How each song goes
 
-## Buzzers
+1. **Get-ready page:** the big screen shows "Up next: Song 3" (and the round name when a new round starts), but not the emojis yet.
+2. **Start the song:** click **Start song** on the host page or the big screen, or press **Space**, **Enter** or **→**. The emojis appear, and the timer and music start.
+3. **Reveal:** click **Reveal on big screen** to show the title, then award points.
+4. **Next song:** click **Next song** to go to the next get-ready page.
 
-- **Keys:** each team has a key on the host's computer, **1–4** by default. The first key pressed wins. Cheap USB game-show buzzers that act as a keyboard work too. Change the keys in *Game settings*: click a team's key box and press the new key or the buzzer.
-- **Opening:** buzzers open when the timer starts. You can turn this off in *Game settings*, or open them by hand with **Open buzzers**.
-- **Order:** the host sees every team in the order they buzzed, with the gap after the first. **Wrong: next team** passes the answer to the next team in that order.
-- **Closing:** buzzers close on **Reveal** and clear on **Next song**. **Clear and reopen** starts a new round of buzzing for the same song.
-- **One computer:** buzzes count only on the computer where they happen. Run the host controls, big screen and buzzer pad as windows in one browser on one computer (for example, drag the big screen window onto the TV), or read the result on the buzzer pad itself.
+To show the emojis without starting the timer and music, turn off *Start the timer and music when a song appears* in *Game settings*, then use **Start timer** when you're ready.
 
 ## Songs
 

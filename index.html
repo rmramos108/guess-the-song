@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christmas emoji song quiz</title>
-<meta name="claude:search" content="A Christmas party emoji quiz for four teams: each Christmas song is shown as a row of emojis and teams race to name it. It has a host control view, a big-screen view for a TV or projector, and a buzzer pad of big team buttons where the first team to buzz in wins. The host runs a countdown, with an optional music clip for each song, reveals the title and awards points. Styled in pine green, cranberry red and gold, like a pictogram or rebus puzzle game.">
+<meta name="claude:search" content="A Christmas party emoji quiz for four teams: each Christmas song is shown as a row of emojis and teams name it. It has a host control view and a big-screen view for a TV or projector, with a get-ready page before each song that you click or press Space to start. The host runs a countdown with an optional music clip, reveals the title and awards points. Styled in pine green, cranberry red and gold, like a pictogram or rebus puzzle game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -108,7 +108,7 @@ details summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;di
 .stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6em;align-items:center}
 .stage{grid-template-columns:minmax(0,1fr)!important;align-content:center;text-align:center}
 .stage .emo{font-size:6em;min-height:1.9em;min-width:0;width:100%;border-radius:.25em;padding:.15em .3em}
-.stage .timer,.stage #sBuzz{margin-inline:auto;width:fit-content}
+.stage .timer{margin-inline:auto;width:fit-content}
 #sK{font-size:1.3em}
 #sTimer{font-size:5em;margin-top:.2em}
 #sAns{margin-top:.6em}
@@ -128,34 +128,19 @@ details summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;di
 .dots li.on{background:var(--gold);color:#2a1d00}
 .dots li.rd{background:transparent;color:var(--gold);font-weight:600;padding-left:.2em}
 @media(max-width:800px){#screen .sg{grid-template-columns:minmax(0,1fr)}.stage .emo{font-size:4em}}
-/* buzzers */
-.buzz{margin-top:16px;border-radius:12px;padding:12px 14px;background:var(--bg);border:2px solid var(--line)}
-.buzz.open{border-color:var(--gold)}
-.buzz.hit{border-color:transparent;color:#1a1a1a}
-.buzz.hit .note{color:#1a1a1a}
-.buzz p{margin:0;font-weight:800;font-size:20px}
-.buzz p.note{font-size:14px;font-weight:400;margin-top:10px}
-.buzz ol{margin:6px 0 0;padding-left:1.4em}
-.buzz ol li.out{text-decoration:line-through;opacity:.7}
-.buzz .acts{margin-top:10px}
-.buzz.hit button.ghost{color:#1a1a1a;border-color:rgba(0,0,0,.35)}
-.kbd{display:inline-block;min-width:1.8em;padding:0 .4em;border-radius:6px;background:var(--card);border:1px solid var(--line);text-align:center;font-weight:800;color:var(--ink)}
-.tk{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:8px}
+/* get-ready page */
+.intro{margin-bottom:16px;padding:14px 16px;border-radius:12px;background:var(--gold);color:#2a1d00;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.intro p{margin:0;font-weight:600}
+.intro b{display:block;font-size:20px}
+.intro button{background:var(--red);color:#fff;font-size:18px;padding:0 22px}
+#sIntro{text-align:center;padding:1em 0}
+#sIntro .k{font-size:1.6em}
+#iN{font:700 7em/1.1 "Mountains of Christmas",Georgia,serif;margin:.05em 0 .3em}
+#iSub{font-size:1.4em;color:var(--mut);margin:0}
+#sGo{font-size:1.4em;min-height:2.4em;padding:0 1.4em;margin-top:.8em;border-radius:.5em}
+#sIntro .hint{color:var(--mut);margin:.6em 0 0}
 .chk{display:flex!important;gap:10px;align-items:center;color:var(--ink)!important;font-size:16px!important;min-height:44px}
 input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--gold);flex:none}
-#sBuzz{margin-top:.6em;padding:.5em .8em;border-radius:.6em;font-size:1.6em;font-weight:800;color:#1a1a1a}
-#sBuzz.wait{background:var(--bg);color:var(--gold);border:.12em dashed var(--gold)}
-#sBuzz small{display:block;font-size:.55em;font-weight:600}
-#pad{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:12px max(12px,2vw);gap:12px}
-#pad .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-#padSt{margin:0;font-size:clamp(20px,3vw,36px);font-weight:800;padding:.2em .6em;border-radius:12px}
-#pads{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-#pads button{min-height:130px;height:100%;border-radius:24px;font:800 clamp(26px,5vw,60px)/1.1 Outfit,sans-serif;color:#1a1a1a;box-shadow:inset 0 -10px 0 rgba(0,0,0,.25);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#pads button small{display:block;font-size:.4em;font-weight:600;margin-top:.3em}
-#pads button.won{outline:10px solid #fff;outline-offset:-10px}
-#pads button.out,#pads.shut button{opacity:.4}
-#pads button:active{transform:translateY(4px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
-@media(prefers-reduced-motion:reduce){#pads button:active{transform:none}}
 /* music */
 .mus{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mus .mn{flex:1 1 100%;margin:0;font-weight:600;overflow-wrap:anywhere}
@@ -177,6 +162,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
   <div class="grid">
     <section class="panel" aria-labelledby="hn">
       <h2 id="hn">Now playing</h2>
+      <div class="intro" id="hIntro" hidden><p><b id="hiT"></b>The get-ready page is on the big screen.</p><button id="goSong"></button></div>
       <div class="deck" id="deck">
         <div class="emo" id="emo"></div>
         <div>
@@ -194,9 +180,6 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
         <button class="ghost" id="musTry">Preview</button><button class="ghost" id="musDel">Remove</button>
         <p class="note" id="musMsg" role="status">Plays on this computer when you start the timer, and fades out when time is up or you reveal the answer.</p>
       </div>
-      <div class="buzz" id="buzz" aria-live="polite"><p id="bzSt"></p><ol id="bzList"></ol>
-        <div class="acts"><button id="bzOpen">Open buzzers</button><button class="ghost" id="bzNext">Wrong: next team</button><button class="ghost" id="bzClose">Close buzzers</button></div>
-        <p class="note" id="bzKeys"></p></div>
       <div class="ans" id="ans"><small id="ansK">Answer: only you can see this until you reveal it</small><b id="aT"></b></div>
       <div class="acts"><button id="reveal" class="red">Reveal on big screen</button></div>
       <div class="nav"><button class="ghost" id="prev">◀ Previous</button><button class="ghost" id="undo" disabled>Undo</button><button id="next">Next song ▶</button></div>
@@ -217,11 +200,9 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
     </section>
     <section class="panel" aria-labelledby="hb">
       <h2 id="hb">Big screen</h2>
-      <p class="note" style="margin-top:0">Open this link on the computer connected to the TV. It shows the emojis, song number, timer, who buzzed, the revealed answer and standings, with no controls. Double-click it for full screen; press H to come back here. Play the music from your own phone or speaker.</p>
+      <p class="note" style="margin-top:0">Open this link on the computer connected to the TV. It shows a get-ready page before each song, then the emojis, song number, timer, the revealed answer and standings. On the get-ready page, click Start or press Space, Enter or → to show the song. Double-click for full screen; press H to come back here.</p>
       <p class="note" id="syncNote"></p>
       <div class="link" style="margin-top:12px"><code id="scrUrl">https://claude.ai/artifact/QBTQgx1SQy8sAt2sTzojEP#display</code><button class="ghost" id="cpUrl">Copy link</button><button class="ghost" id="preview">Preview here</button></div>
-      <div class="acts"><button class="ghost" id="padGo">Open the buzzer pad here</button></div>
-      <p class="note">The buzzer pad is a full screen of big team buttons for a tablet or laptop that the teams share. The first tap (or key press) wins and a sound plays.</p>
       <div class="two"><label>Message on screen (optional)<input id="msg" maxlength="80" placeholder="e.g. Write your answers down, no shouting"></label></div>
       <p class="note" id="urlMsg" role="status"></p>
     </section>
@@ -274,9 +255,8 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
       </div>
       <h3>Teams</h3>
       <div class="setup" id="teams"></div>
-      <p class="note">To set a buzzer key, click its box and press the key (or press a USB game-show buzzer that types a key).</p>
-      <h3>Buzzers</h3>
-      <div class="setup"><label class="chk"><input type="checkbox" id="autoOpen">Open buzzers when the timer starts</label><label class="chk"><input type="checkbox" id="snd">Play a sound for the first buzz</label><label class="chk"><input type="checkbox" id="music">Play each song's music during the countdown</label><label>Music volume<input type="range" id="vol" min="0" max="1" step="0.05"></label></div>
+      <h3>Songs and music</h3>
+      <div class="setup"><label class="chk"><input type="checkbox" id="autoT">Start the timer and music when a song appears</label><label class="chk"><input type="checkbox" id="music">Play each song's music during the countdown</label><label>Music volume<input type="range" id="vol" min="0" max="1" step="0.05"></label></div>
       <div class="acts"><button class="ghost" id="addTeam">Add a team</button><button class="ghost" id="rmTeam">Remove last team</button><button class="red" id="reset">Reset all points</button></div>
       <p class="note" id="resetMsg"></p>
     </details>
@@ -288,12 +268,12 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
   <header class="sh"><div class="snow"></div><h1 id="sTtl"></h1><p id="sMsg"></p></header>
   <div class="sg">
     <section class="sp stage" id="sStage">
+      <div id="sIntro" hidden><p class="k" id="iK"></p><p id="iN"></p><p id="iSub"></p><button id="sGo"></button><p class="hint">or press Space</p></div>
       <div class="emo" id="sEmo"></div>
-      <div>
+      <div id="sBody">
         <p class="k" id="sK"></p>
         <div class="timer" id="sTimer"></div>
         <div id="sAns"><p id="sTitle"></p></div>
-        <div id="sBuzz" hidden></div>
         <p id="sWait">Name that Christmas song!</p>
       </div>
     </section>
@@ -302,12 +282,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
   <ol class="dots" id="sDots" aria-label="Songs"></ol>
 </div>
 
-<div id="pad" hidden>
-  <div class="ph"><p id="padSt"></p><button class="ghost" id="padReset">Reset buzzers</button></div>
-  <div id="pads"></div>
-</div>
-
-<script type="application/json" id="state">{"title": "Christmas emoji song quiz", "teams": ["Red Team", "Blue Team", "Green Team", "Yellow Team"], "pT": 1, "tLen": 30, "keys": ["1", "2", "3", "4"], "autoOpen": true, "snd": true, "cur": 0, "rev": false, "tEnd": null, "msg": "", "saved": 0, "songs": [
+<script type="application/json" id="state">{"title": "Christmas emoji song quiz", "teams": ["Red Team", "Blue Team", "Green Team", "Yellow Team"], "pT": 1, "tLen": 30, "cur": 0, "rev": false, "tEnd": null, "msg": "", "saved": 0, "songs": [
 {"e": "🎵🔔🪨", "t": "Jingle Bell Rock", "r": "Main round"}, 
 {"e": "😄✌️🌍", "t": "Joy to the World", "r": "Main round"}, 
 {"e": "❄️❄️❄️", "t": "Let It Snow! Let It Snow! Let It Snow!", "r": "Main round"}, 
@@ -318,7 +293,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
 {"e": "🦉👁️💭4️⃣🎄🫵", "t": "All I Want for Christmas Is You", "r": "Main round"}, 
 {"e": "🔴👃🦌", "t": "Rudolph the Red Nosed Reindeer", "r": "Main round"}, 
 {"e": "🎅🛷🏘️", "t": "Santa Claus Is Coming to Town", "r": "Main round"}, 
-{"e": "🌿💋", "t": "Mistletoe", "r": "Bonus (tie-breaker)"}]}</script>
+{"e": "🌿💋", "t": "Mistletoe", "r": "Bonus (tie-breaker)"}], "intro": true}</script>
 
 <script>
 {
@@ -349,7 +324,7 @@ function board(B,L){
     <div class="bar"><i style="width:${Math.max(0,t[i])/max*100}%;background:${COLORS[i%8]}"></i></div></div>
     <div class="pts">${t[i]}<small>point${Math.abs(t[i])===1?'':'s'}</small></div></div>`).join('');
   const lead=order.filter(i=>r[i]===1),rest=t.filter((_,i)=>r[i]!==1),gap=rest.length?t[lead[0]]-Math.max(...rest):null;
-  L.innerHTML=`After <b>${done} of ${S.songs.length}</b> songs: `+(lead.length>1?lead.map(i=>esc(S.teams[i])).join(' and ')+' are tied for 1st.':`${esc(S.teams[lead[0]])} leads${gap!=null?` by ${gap} point${gap===1?'':'s'}`:''}.`);
+  L.innerHTML=`After <b>${done} of ${S.songs.length}</b> songs: `+(lead.length>1?lead.map(i=>esc(S.teams[i])).join(', ').replace(/, ([^,]*)$/,' and $1')+' are tied for 1st.':`${esc(S.teams[lead[0]])} leads${gap!=null?` by ${gap} point${gap===1?'':'s'}`:''}.`);
 }
 function posText(i){const x=S.songs[i],rs=S.songs.filter(y=>y.r===x.r),k=rs.indexOf(x)+1;return`Song ${i+1} of ${S.songs.length}`+(x.r?` · ${x.r}, ${k} of ${rs.length}`:'')}
 
@@ -374,8 +349,10 @@ function host(){
   const T=S.title||DEF;$('ttl').textContent=T;document.title=T;
   $('sub').textContent=`${N()} teams · ${S.songs.length} songs · ${S.songs.filter(x=>x.g).length} scored`;
   if(document.activeElement!==$('msg'))$('msg').value=S.msg||'';
-  const box=$('teams');if(!box.contains(document.activeElement))box.innerHTML=S.teams.map((n,i)=>`<div class="tk"><label>Team ${i+1}<input id="tn${i}" data-t="${i}" value="${esc(n)}" maxlength="40"></label><label>Buzzer key<input id="tk${i}" data-key="${i}" value="${esc(kname(keyOf(i)))}" readonly></label></div>`).join('');
-  $('autoOpen').checked=S.autoOpen!==false;$('snd').checked=S.snd!==false;
+  const box=$('teams');if(!box.contains(document.activeElement))box.innerHTML=S.teams.map((n,i)=>`<label>Team ${i+1}<input id="tn${i}" data-t="${i}" value="${esc(n)}" maxlength="40"></label>`).join('');
+  $('autoT').checked=S.autoT!==false;
+  const intro=!!S.intro;$('hIntro').hidden=!intro;
+  $('hiT').textContent=`Up next: song ${S.cur+1} of ${S.songs.length}`;$('goSong').textContent=`Start song ${S.cur+1} ▶`;
   for(const [id,v] of [['gname',T],['pT',S.pT],['tLen',S.tLen]])if(document.activeElement!==$(id))$(id).value=v;
   if(document.activeElement!==$('songs'))$('songs').value=S.songs.map(x=>[x.e,x.t,x.r||'',x.m||'',x.ms?String(x.ms):''].join(' | ').replace(/( \| )+$/,'')).join('\n');
 }
@@ -383,6 +360,14 @@ function screen(){
   const x=S.songs[S.cur];
   $('sTtl').textContent=S.title||DEF;$('sMsg').textContent=S.msg||'';
   $('sK').textContent=posText(S.cur);$('sEmo').textContent=x.e||'?';
+  // get-ready page: shown after moving to a song, until someone starts it
+  const intro=!!S.intro,newRound=x.r&&(S.cur===0||S.songs[S.cur-1].r!==x.r);
+  $('sIntro').hidden=!intro;$('sEmo').hidden=intro;$('sBody').hidden=intro;
+  $('iK').textContent=S.cur===0&&!S.songs.some(y=>y.g)?'Get ready!':'Up next';
+  $('iN').textContent=`Song ${S.cur+1}`;
+  const rs=S.songs.filter(y=>y.r===x.r),rk=rs.indexOf(x)+1;
+  $('iSub').textContent=x.r?(newRound&&S.cur>0?`New round: ${x.r} · `:`${x.r} · `)+`${rk} of ${rs.length}`:`${S.cur+1} of ${S.songs.length}`;
+  $('sGo').textContent=`Start song ${S.cur+1} ▶`;
   $('sAns').hidden=!S.rev;$('sWait').hidden=!!S.rev;$('sTitle').textContent=x.t;
   board($('sBoard'),$('sLead'));
   let last=null;
@@ -397,7 +382,7 @@ function tick(){
   const run=left>0;$('deck').classList.toggle('spin',run);$('sStage').classList.toggle('spin',run);
   $('sTimer').hidden=!!S.rev&&!run;
 }
-function all(){host();screen();tick();drawB();prep();drawM()}
+function all(){host();screen();tick();prep();drawM()}
 
 // ---- music: one clip per song, played on this computer during the countdown.
 // A file chosen here is kept in this browser (IndexedDB, keyed by song title); a path in the song list (x.m) comes with the site.
@@ -459,68 +444,18 @@ $('vol').onchange=e=>{const v=+e.target.value;change(()=>{S.vol=v})};
   if(ks.length){musUrl=undefined;prep();drawM()}
 })();
 
-// ---- buzzers: kept on this device only (localStorage), shared instantly between its windows
-const BK=KEY+'-buzz';
-let B={open:false,list:[],k:0};
-try{const b=JSON.parse(localStorage.getItem(BK));if(b&&Array.isArray(b.list))B=b}catch(e){}
-const keyOf=i=>(S.keys&&S.keys[i])||String(i+1);
-const kname=k=>k===' '?'Space':k;
-const saveB=()=>{try{localStorage.setItem(BK,JSON.stringify(B))}catch(e){}drawB()};
-const openB=()=>{B={open:true,list:[],k:0};saveB()};
-const clearB=()=>{B={open:false,list:[],k:0};saveB()};
-let ac=null;
-function beep(i){
-  if(S.snd===false)return;
-  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();
-    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=[523,659,784,988,440,587,698,880][i%8];
-    g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.6)}catch(e){}
+// ---- moving on: Next shows the get-ready page; a click or Space / Enter / → shows the song
+function startSong(){
+  if(!S.intro)return;const auto=S.autoT!==false;if(auto)playM();
+  change(()=>{S.intro=false;if(auto)S.tEnd=Date.now()+S.tLen*1000});
 }
-function buzz(i){
-  if(!B.open||i>=N()||B.list.some(x=>x[0]===i))return;
-  B.list.push([i,Date.now()]);if(B.list.length===B.k+1)beep(i);saveB();
-}
-function drawB(){
-  const L=B.list,a=L[B.k],first=L.length?L[0][1]:0,nm=i=>esc(S.teams[i]||'?');
-  const st=a?(B.k?`${nm(a[0])} is answering (buzzed ${B.k+1}${['st','nd','rd'][B.k]||'th'})`:`${nm(a[0])} buzzed first!`):B.open?(L.length?'Waiting for another team to buzz…':'Buzzers open: waiting for a buzz…'):'Buzzers closed';
-  const bg=a?COLORS[a[0]%8]:'';
-  // host
-  $('buzz').className='buzz'+(a?' hit':B.open?' open':'');$('buzz').style.background=bg;
-  $('bzSt').innerHTML=st;
-  $('bzList').innerHTML=L.map((x,j)=>`<li class="${j<B.k?'out':''}">${nm(x[0])}${j?` · +${((x[1]-first)/1000).toFixed(2)}s`:''}</li>`).join('');
-  $('bzOpen').textContent=B.open||L.length?'Clear and reopen':'Open buzzers';
-  $('bzNext').disabled=!a;$('bzClose').disabled=!B.open;
-  $('bzKeys').innerHTML='Keys on this computer: '+S.teams.map((n,i)=>`${esc(n)} <span class="kbd">${esc(kname(keyOf(i)))}</span>`).join(' · ');
-  // big screen
-  const sb=$('sBuzz');sb.hidden=!(B.open||L.length)||!!S.rev;sb.className=a?'':'wait';sb.style.background=bg;
-  const next=L.slice(B.k+1).map(x=>nm(x[0]));
-  sb.innerHTML=a?st+(next.length?`<small>Then: ${next.join(', ')}</small>`:''):B.open?(L.length?'Buzzers still open!':'Buzzers open!'):'Buzzers closed';
-  // pad
-  $('padSt').innerHTML=st;$('padSt').style.background=bg;$('padSt').style.color=a?'#1a1a1a':'';
-  $('pads').className=B.open?'':'shut';
-  $('pads').innerHTML=S.teams.map((n,i)=>{const j=L.findIndex(x=>x[0]===i);return`<button type="button" data-pad="${i}" style="background:${COLORS[i%8]}" class="${j===B.k&&a?'won':j>=0&&j<B.k?'out':''}">${esc(n)}<small>${j>=0?(j===0?'First':'Buzzed '+(j+1)+(['st','nd','rd'][j]||'th')):'Key '+esc(kname(keyOf(i)))}</small></button>`}).join('');
-}
-$('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-pad]');if(b){e.preventDefault();buzz(+b.dataset.pad)}});
-$('pads').addEventListener('keydown',e=>{const b=e.target.closest('[data-pad]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();buzz(+b.dataset.pad)}});
-$('bzOpen').onclick=openB;
-$('bzClose').onclick=()=>{B.open=false;saveB()};
-$('padReset').onclick=openB;
-$('bzNext').onclick=()=>{if(B.list[B.k]){B.k++;B.open=true;saveB()}};
+$('goSong').onclick=startSong;$('sGo').onclick=startSong;
+$('autoT').onchange=e=>change(()=>{S.autoT=e.target.checked});
 addEventListener('keydown',e=>{
   if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;
-  const k=e.key.toLowerCase(),i=S.teams.findIndex((_,j)=>keyOf(j).toLowerCase()===k);
-  if(i>=0){if(e.key===' ')e.preventDefault();buzz(i);return}
-  if((k==='h')&&$('host').hidden)location.hash='host';
+  if(S.intro&&(e.key===' '||e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();startSong();return}
+  if((e.key==='h'||e.key==='H')&&$('host').hidden)location.hash='host';
 });
-$('teams').addEventListener('keydown',e=>{
-  const i=e.target.dataset.key;if(i==null||e.key==='Tab'||e.key==='Shift')return;e.preventDefault();
-  const k=e.key;if(k==='Escape'||k==='Enter')return;
-  const dup=S.teams.findIndex((_,j)=>j!=i&&keyOf(j).toLowerCase()===k.toLowerCase());
-  if(dup>=0){$('resetMsg').textContent=`${S.teams[dup]} already uses that key.`;return}
-  change(()=>{S.keys=S.teams.map((_,j)=>keyOf(j));S.keys[i]=k});$('resetMsg').textContent='';
-});
-$('autoOpen').onchange=e=>change(()=>{S.autoOpen=e.target.checked});
-$('snd').onchange=e=>change(()=>{S.snd=e.target.checked});
-$('padGo').onclick=()=>{location.hash='buzzer'};
 
 function persist(){
   S.saved=Date.now();
@@ -535,7 +470,7 @@ function persist(){
   },1200);
 }
 function change(fn){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();fn();persist();all()}
-const go=k=>{change(()=>{S.cur=k;S.rev=false;S.tEnd=null});clearB()};
+const go=k=>change(()=>{S.cur=k;S.rev=false;S.tEnd=null;S.intro=true});
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -544,9 +479,9 @@ document.addEventListener('click',e=>{
   change(()=>{const x=S.songs[S.cur];if(!x.g)x.g=blank();const r=x.g[+i];
     if(b.dataset.k!=null)r[+b.dataset.k]=r[+b.dataset.k]?0:1;else r[2]=(r[2]||0)+ +b.dataset.x});
 });
-$('tGo').onclick=()=>{playM();change(()=>{S.tEnd=Date.now()+S.tLen*1000});if(S.autoOpen!==false)openB()};
+$('tGo').onclick=()=>{playM();change(()=>{S.intro=false;S.tEnd=Date.now()+S.tLen*1000})};
 $('tStop').onclick=()=>change(()=>{S.tEnd=null});
-$('reveal').onclick=()=>{change(()=>{S.rev=!S.rev;if(S.rev)S.tEnd=null;const x=S.songs[S.cur];if(S.rev&&!x.g)x.g=blank()});if(S.rev&&B.open){B.open=false;saveB()}};
+$('reveal').onclick=()=>{change(()=>{S.rev=!S.rev;if(S.rev)S.tEnd=null;const x=S.songs[S.cur];if(S.rev){S.intro=false;if(!x.g)x.g=blank()}})};
 $('prev').onclick=()=>{if(S.cur>0)go(S.cur-1)};
 $('next').onclick=()=>{if(S.cur<S.songs.length-1)go(S.cur+1)};
 $('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());persist();all()};
@@ -555,13 +490,13 @@ $('gname').onchange=e=>{const v=e.target.value.trim();change(()=>{S.title=v||DEF
 for(const id of ['pT'])$(id).onchange=e=>{const v=Math.round(+e.target.value);if(isFinite(v))change(()=>{S[id]=v})};
 $('tLen').onchange=e=>{const v=Math.round(+e.target.value);if(v>=5&&v<=600)change(()=>{S.tLen=v})};
 $('teams').addEventListener('change',e=>{const i=e.target.dataset.t,v=e.target.value.trim();if(i!=null&&v)change(()=>{S.teams[i]=v})});
-$('addTeam').onclick=()=>{if(N()<8)change(()=>{S.keys=S.teams.map((_,j)=>keyOf(j));S.teams.push('Team '+(N()+1));S.keys.push(String(N()));S.songs.forEach(x=>x.g&&x.g.push([0,0]))})};
-$('rmTeam').onclick=()=>{if(N()>2)change(()=>{S.teams.pop();if(S.keys)S.keys.length=N();S.songs.forEach(x=>x.g&&x.g.pop())})};
+$('addTeam').onclick=()=>{if(N()<8)change(()=>{S.teams.push('Team '+(N()+1));S.songs.forEach(x=>x.g&&x.g.push([0,0]))})};
+$('rmTeam').onclick=()=>{if(N()>2)change(()=>{S.teams.pop();S.songs.forEach(x=>x.g&&x.g.pop())})};
 let armed=false;
 $('reset').onclick=()=>{
   if(!armed){armed=true;$('reset').textContent='Tap again to erase all points';$('resetMsg').textContent='Songs and team names are kept. Undo can bring points back.';setTimeout(()=>{armed=false;$('reset').textContent='Reset all points';$('resetMsg').textContent=''},5000);return}
   armed=false;$('reset').textContent='Reset all points';$('resetMsg').textContent='';
-  change(()=>{S.songs.forEach(x=>{delete x.g});S.cur=0;S.rev=false;S.tEnd=null});clearB();
+  change(()=>{S.songs.forEach(x=>{delete x.g});S.cur=0;S.rev=false;S.tEnd=null;S.intro=true});
 };
 // song list: keeps points for songs whose title and artist are unchanged
 $('saveSongs').onclick=()=>{
@@ -584,23 +519,22 @@ $('shuffle').onclick=()=>{
 $('cpTot').onclick=async()=>{try{await navigator.clipboard.writeText($('totals').textContent);$('totMsg').textContent='Totals copied.'}catch(e){$('totMsg').textContent='Copy was blocked: select the totals above and copy them.'}};
 $('cpUrl').onclick=async()=>{try{await navigator.clipboard.writeText($('scrUrl').textContent);$('urlMsg').textContent='Link copied.'}catch(e){$('urlMsg').textContent='Copy was blocked: select the link above and copy it.'}};
 $('preview').onclick=()=>{location.hash='display'};
-// #display = big screen, #buzzer = buzzer pad, #host = controls; remembered for this tab so reloads stay on the same view. Press H to come back.
+// #display = big screen, #host = controls; remembered for this tab so reloads stay on the same view. Press H to come back.
 function mode(){
-  let m=['display','buzzer','host'].find(v=>location.hash==='#'+v);
+  let m=['display','host'].find(v=>location.hash==='#'+v);
   if(!m){try{m=sessionStorage.getItem(MK)}catch(e){}}
-  m=['display','buzzer'].includes(m)?m:'host';
+  m=m==='display'?m:'host';
   try{sessionStorage.setItem(MK,m)}catch(e){}
-  $('host').hidden=m!=='host';$('screen').hidden=m!=='display';$('pad').hidden=m!=='buzzer';
+  $('host').hidden=m!=='host';$('screen').hidden=m!=='display';
 }
 addEventListener('hashchange',mode);
 $('screen').addEventListener('dblclick',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
 addEventListener('storage',e=>{
   if(e.key===KEY&&e.newValue){try{const n=JSON.parse(e.newValue);if(n&&n.songs){S=n;all()}}catch(x){}}
-  if(e.key===BK&&e.newValue){try{const b=JSON.parse(e.newValue);if(b&&Array.isArray(b.list)){B=b;drawB()}}catch(x){}}
 });
 // export / import
 const ioMsg=t=>{$('ioMsg').textContent=t};
-const exportText=()=>JSON.stringify({app:'xmas-emoji-quiz',version:1,title:S.title||DEF,teams:S.teams,keys:S.teams.map((_,i)=>keyOf(i)),points:S.pT,timer:S.tLen,
+const exportText=()=>JSON.stringify({app:'xmas-emoji-quiz',version:1,title:S.title||DEF,teams:S.teams,points:S.pT,timer:S.tLen,
   songs:S.songs.map(x=>({emojis:x.e||'',title:x.t,round:x.r||'',music:x.m||'',musicStart:x.ms||0,scores:x.g||null}))},null,2);
 function parseImport(txt){
   let d;try{d=JSON.parse(txt)}catch(e){throw new Error('That is not valid game data (could not read JSON).')}
@@ -608,12 +542,12 @@ function parseImport(txt){
   if(!Array.isArray(teams)||teams.length<2||teams.length>8||!teams.every(t=>typeof t==='string'&&t.trim()))throw new Error('The data needs 2 to 8 team names.');
   if(!Array.isArray(songs)||!songs.length||songs.length>200)throw new Error('The data needs between 1 and 200 songs.');
   const num=(v,f)=>isFinite(+v)&&v!==null&&v!==''?Math.round(+v):f;
-  return{title:String(d.title||DEF).slice(0,60),teams:teams.map(t=>t.trim().slice(0,40)),keys:teams.map((_,i)=>String((d.keys&&d.keys[i])||i+1).slice(0,12)),
-    pT:num(d.points??d.pointsTitle,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoOpen:S.autoOpen,snd:S.snd,music:S.music,vol:S.vol,cur:0,rev:false,tEnd:null,msg:'',
+  return{title:String(d.title||DEF).slice(0,60),teams:teams.map(t=>t.trim().slice(0,40)),
+    pT:num(d.points??d.pointsTitle,1),tLen:Math.min(600,Math.max(5,num(d.timer,30))),autoT:S.autoT,music:S.music,vol:S.vol,cur:0,rev:false,tEnd:null,intro:true,msg:'',
     songs:songs.map((x,k)=>{const y={e:String(x.emojis??x.e??'').slice(0,60),t:String(x.title??x.t??'Song '+(k+1)).slice(0,80),r:String(x.round??x.r??'').slice(0,40)};const m=x.music??x.m,ms=+(x.musicStart??x.ms);if(m)y.m=String(m).slice(0,300);if(ms>0)y.ms=Math.round(ms);
       const g=x.scores??x.points??x.g;if(Array.isArray(g)&&g.length===teams.length&&g.every(r=>Array.isArray(r)&&r.every(v=>isFinite(+v))))y.g=g.map(r=>[+r[0]?1:0,+r[1]?1:0,Math.round(+r[2]||0)]);return y})};
 }
-function doImport(txt){try{const n=parseImport(txt);change(()=>{S=n});clearB();ioMsg(`Imported "${S.title}": ${N()} teams, ${S.songs.length} songs.`);$('paste').value=''}catch(e){ioMsg(e.message)}}
+function doImport(txt){try{const n=parseImport(txt);change(()=>{S=n});ioMsg(`Imported "${S.title}": ${N()} teams, ${S.songs.length} songs.`);$('paste').value=''}catch(e){ioMsg(e.message)}}
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(exportText());ioMsg('Game data copied. Paste it into a note or message to keep it.')}catch(e){$('paste').value=exportText();$('paste').select();ioMsg('Copy was blocked, so the data is in the box below: select it and copy.')}};
 $('imp').onclick=()=>{const t=$('paste').value.trim();if(t)doImport(t);else ioMsg('Paste game data into the box first.')};
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{doImport(await f.text())}catch(err){ioMsg('Could not read that file.')}e.target.value=''};
@@ -625,7 +559,7 @@ if(!onClaude){
   $('syncNote').textContent='Hosted as a plain page, changes reach other windows of this same browser instantly, but not other computers. Drag a second window onto the TV, or move the game with Export and import.';
   $('dl').classList.remove('hide');
   $('dl').onclick=()=>{const u=URL.createObjectURL(new Blob([exportText()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);ioMsg('Game file downloaded.')};
-}else $('syncNote').textContent='Game changes reach the big screen on any device a few seconds after you make them. Buzzes stay on the device where they happen: put the buzzer pad on the same computer as this page, or read the result on the pad.';
+}else $('syncNote').textContent='Game changes reach the big screen on any device a few seconds after you make them. Music plays on the device that starts the song.';
 const tickT=setInterval(tick,250);
 
 S.cur=Math.min(Math.max(0,S.cur|0),S.songs.length-1);
